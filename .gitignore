@@ -1,0 +1,10 @@
+# Raw evidence stays local (large, and may contain real secrets). See RUNBOOK.md.
+flows/
+**/suricata/eve.json
+**/suricata/fast.log
+**/suricata/stats.log
+**/suricata/suricata.log
+# Copies of the attacked build: the commit hash in each summary.md identifies it.
+**/target/
+*.zip
+.DS_Store

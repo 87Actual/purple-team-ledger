@@ -1,0 +1,3690 @@
+<!DOCTYPE html>
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ZAP Scanning Report</title>
+<style type="text/css">
+body {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #000;
+	font-size: 13px;
+}
+
+h1 {
+	text-align: center;
+	font-weight: bold;
+	font-size: 32px
+}
+
+h3 {
+	font-size: 16px;
+}
+
+table {
+	border: none;
+	font-size: 13px;
+}
+
+td, th {
+	padding: 3px 4px;
+	word-break: break-word;
+}
+
+th {
+	font-weight: bold;
+	background-color: #666666;
+}
+
+td {
+	background-color: #e8e8e8;
+}
+
+.spacer {
+	margin: 10px;
+}
+
+.spacer-lg {
+	margin: 40px;
+}
+
+.indent1 {
+	padding: 4px 20px;
+}
+
+.indent2 {
+	padding: 4px 40px;
+}
+
+.risk-3 {
+	background-color: red;
+	color: #FFF;
+}
+
+.risk-2 {
+	background-color: orange;
+	color: #FFF;
+}
+
+.risk-1 {
+	background-color: yellow;
+	color: #000;
+}
+
+.risk-0 {
+	background-color: blue;
+	color: #FFF;
+}
+
+.risk--1 {
+	background-color: green;
+	color: #FFF;
+}
+
+.summary {
+	width: 45%;
+}
+
+.summary th {
+	color: #FFF;
+}
+
+.summary100 {
+	width: 100%;
+}
+
+.summary80 {
+	width: 80%;
+}
+
+.tdconstrainer {
+	width: 9.1%;
+	padding: 0
+}
+
+.alerts {
+	width: 75%;
+}
+
+.alerts th {
+	color: #FFF;
+}
+
+.results {
+	width: 100%;
+}
+
+.results th {
+	text-align: left;
+}
+
+.left-header {
+	display: inline-block;
+}
+
+.pass {
+	background: green;
+	color: white
+}
+
+.pass::before {
+	content: '\2714';
+	color: white
+}
+
+.fail {
+	background: red;
+	color: white
+}
+
+.fail::before {
+	content: '\2716';
+	color: white
+}
+
+.alert-3b::before {
+	content: '\2691';
+	color: red
+}
+
+.alert-2b::before {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1b::before {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0b::before {
+	content: '\2691';
+	color: blue
+}
+
+.alert-3a::after {
+	content: '\2691';
+	color: red
+}
+
+.alert-2a::after {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1a::after {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0a::after {
+	content: '\2691';
+	color: blue
+}
+
+.lm2 {
+	margin-left: 2em;
+}
+
+.smallnote {
+	font-size: 0.75em
+}
+
+.alwayswhite {
+	color: white
+}
+
+.script-diagnostic-screenshot {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+</style>
+</head>
+<body>
+	<h1>
+		<!-- The ZAP by Checkmark Logo -->
+		<img
+			src="data:image/png;base64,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"
+			alt="" />
+		ZAP Scanning Report
+	</h1>
+	<p />
+	
+
+	<h2>
+		
+		Site: http://127.0.0.1:8780
+		
+	</h2>
+
+	<h3>
+		Generated on Sat, 12 Dec 2026 23:18:07
+	</h3>
+
+	<h3>
+		ZAP Version: 2.17.1
+	</h3>
+
+	<h4>
+		ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+	</h4>
+
+	
+		<h3 class="left-header">Summary of Alerts</h3>
+		<table class="summary">
+			<tr>
+				<th width="45%"
+					height="24">Risk Level</th>
+				<th width="55%"
+					align="center">Number of Alerts</th>
+			</tr>
+			<tr>
+				<td class="risk-3">
+					<div>High</div>
+				</td>
+				<td align="center">
+					<div>0</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-2">
+					<div>Medium</div>
+				</td>
+				<td align="center">
+					<div>2</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-1">
+					<div>Low</div>
+				</td>
+				<td align="center">
+					<div>3</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-0">
+					<div>Informational</div>
+				</td>
+				<td align="center">
+					<div>2</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk--1">
+					<div>				False Positives:</div>
+				</td>
+				<td align="center">
+					<div>0</div>
+				</td>
+			</tr>
+		</table>
+		<div class="spacer-lg"></div>
+	
+	
+	
+		<h3 class="left-header">Insights</h3>
+		
+		<table class="summary100">
+			<tr>
+				<th height="24">Level</th>
+				<th>Reason</th>
+				<th>Site</th>
+				<th>Description</th>
+				<th>Statistic</th>
+			</tr>
+			
+				<tr>
+				<td class="risk-1">
+					<div>Low</div>
+				</td>
+				<td>
+					<div>Warning</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>ZAP errors logged - see the zap.log file for details</div>
+				</td>
+				<td align="center">
+					<div>13   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>Percentage of network failures</div>
+				</td>
+				<td align="center">
+					<div>51 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>61 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 3xx</div>
+				</td>
+				<td align="center">
+					<div>7 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 4xx</div>
+				</td>
+				<td align="center">
+					<div>30 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/octet-stream</div>
+				</td>
+				<td align="center">
+					<div>9 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/png</div>
+				</td>
+				<td align="center">
+					<div>18 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/svg+xml</div>
+				</td>
+				<td align="center">
+					<div>9 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/html</div>
+				</td>
+				<td align="center">
+					<div>63 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://127.0.0.1:8780</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>11   </div>
+				</td>
+				</tr>
+			
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+
+	
+		
+			<h3>Summary of Sequences</h3>
+			<p class="smallnote">For each step: result (Pass/Fail) - risk (of highest alert(s) for the step, if any).</p>
+
+			
+				</table>
+			
+		
+	</th:block>
+
+	
+		<h3>Alerts</h3>
+		<table class="alerts">
+			<tr>
+				<th width="60%" height="24">Name</th>
+				<th width="20%"
+					align="center">Risk Level</th>
+				<th width="20%"
+					align="center">Number of Instances</th>
+			</tr>
+			<tr>
+				<td><a href="#10038">Content Security Policy (CSP) Header Not Set</a></td>
+				<td align="center" class="risk-2">Medium</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10020">Missing Anti-clickjacking Header</a></td>
+				<td align="center" class="risk-2">Medium</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10009">In Page Banner Information Leak</a></td>
+				<td align="center" class="risk-1">Low</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10036">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a></td>
+				<td align="center" class="risk-1">Low</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10021">X-Content-Type-Options Header Missing</a></td>
+				<td align="center" class="risk-1">Low</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10027">Information Disclosure - Suspicious Comments</a></td>
+				<td align="center" class="risk-0">Informational</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10109">Modern Web Application</a></td>
+				<td align="center" class="risk-0">Informational</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+		<h3>Alert Detail</h3>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10038"></a>
+						<div>Medium</div></th>
+					<th class="risk-2">Content Security Policy (CSP) Header Not Set</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/">http://127.0.0.1:8780/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/styles.css">http://127.0.0.1:8780/ForgeHQ/styles.css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/styles.css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/robots.txt">http://127.0.0.1:8780/robots.txt</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/robots.txt</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/sitemap.xml">http://127.0.0.1:8780/sitemap.xml</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/sitemap.xml</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</a>
+							<br />
+						
+							<a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</a>
+							<br />
+						
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://w3c.github.io/webappsec-csp/">https://w3c.github.io/webappsec-csp/</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp">https://web.dev/articles/csp</a>
+							<br />
+						
+							<a href="https://caniuse.com/#feat=contentsecuritypolicy">https://caniuse.com/#feat=contentsecuritypolicy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10038/">10038</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10020"></a>
+						<div>Medium</div></th>
+					<th class="risk-2">Missing Anti-clickjacking Header</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The response does not protect against &#39;ClickJacking&#39; attacks. It should include either Content-Security-Policy with &#39;frame-ancestors&#39; directive or X-Frame-Options.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/">http://127.0.0.1:8780/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-frame-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-frame-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.</div>
+							<br />
+						
+							<div>If you expect the page to be framed only by pages on your server (e.g. it&#39;s part of a FRAMESET) then you&#39;ll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy&#39;s &quot;frame-ancestors&quot; directive.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/1021.html">1021</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10020/">10020</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10009"></a>
+						<div>Low</div></th>
+					<th class="risk-1">In Page Banner Information Leak</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The server returned a version banner string in the response content. Such information leaks may allow attackers to further target specific issues impacting the product and version in use.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/app.js">http://127.0.0.1:8780/ForgeHQ/app.js</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/app.js</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>There is a chance that the highlight in the finding is on a value in the headers, versus the actual matched string in the response body.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/styles.css">http://127.0.0.1:8780/ForgeHQ/styles.css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/styles.css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>There is a chance that the highlight in the finding is on a value in the headers, versus the actual matched string in the response body.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/robots.txt">http://127.0.0.1:8780/robots.txt</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/robots.txt</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>There is a chance that the highlight in the finding is on a value in the headers, versus the actual matched string in the response body.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/sitemap.xml">http://127.0.0.1:8780/sitemap.xml</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/sitemap.xml</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>There is a chance that the highlight in the finding is on a value in the headers, versus the actual matched string in the response body.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Configure the server to prevent such information leaks. For example:</div>
+							<br />
+						
+							<div>Under Tomcat this is done via the &quot;server&quot; directive and implementation of custom error pages.</div>
+							<br />
+						
+							<div>Under Apache this is done via the &quot;ServerSignature&quot; and &quot;ServerTokens&quot; directives.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/">https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10009/">10009</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10036"></a>
+						<div>Low</div></th>
+					<th class="risk-1">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The web/application server is leaking version information via the &quot;Server&quot; HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/">http://127.0.0.1:8780/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ">http://127.0.0.1:8780/ForgeHQ</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/robots.txt">http://127.0.0.1:8780/robots.txt</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/robots.txt</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/sitemap.xml">http://127.0.0.1:8780/sitemap.xml</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/sitemap.xml</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">nginx/1.31.11</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Ensure that your web server, application server, load balancer, etc. is configured to suppress the &quot;Server&quot; header or provide generic details.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a>
+							<br />
+						
+							<a href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a>
+							<br />
+						
+							<a href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10036/">10036</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10021"></a>
+						<div>Low</div></th>
+					<th class="risk-1">X-Content-Type-Options Header Missing</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to &#39;nosniff&#39;. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/">http://127.0.0.1:8780/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/icons/apple-touch-icon.png">http://127.0.0.1:8780/ForgeHQ/icons/apple-touch-icon.png</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/icons/apple-touch-icon.png</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/icons/favicon.svg">http://127.0.0.1:8780/ForgeHQ/icons/favicon.svg</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/icons/favicon.svg</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/manifest.webmanifest">http://127.0.0.1:8780/ForgeHQ/manifest.webmanifest</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/manifest.webmanifest</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</div>
+							<br />
+						
+							<div>At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to &#39;nosniff&#39; for all web pages.</div>
+							<br />
+						
+							<div>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%">
+							<a href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)">https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</a>
+							<br />
+						
+							<a href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10021/">10021</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10027"></a>
+						<div>Informational</div></th>
+					<th class="risk-0">Information Disclosure - Suspicious Comments</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The response appears to contain suspicious comments which may help an attacker.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">  localStorage data from earlier ForgeHQ ver</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>The following pattern was used: \bFROM\b and was detected 2 times, the first in likely comment: &quot;/* ============================================================</div>
+							<br />
+						
+							<div>   CONFIG — build-card definitions (unchanged schema so existing&quot;, see evidence field for the suspicious comment/snippet.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/615.html">615</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10027/">10027</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10109"></a>
+						<div>Informational</div></th>
+					<th class="risk-0">Modern Web Application</th>
+				</tr>
+				<tr>
+					<td width="20%">Description</td>
+					<td width="80%">
+							<div>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://127.0.0.1:8780/ForgeHQ/">http://127.0.0.1:8780/ForgeHQ/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://127.0.0.1:8780/ForgeHQ/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+
+/* ============================================================
+   CONFIG — build-card definitions (unchanged schema so existing
+   localStorage data from earlier ForgeHQ versions still loads)
+============================================================ */
+
+const STORAGE_KEY = &quot;forgehq_v1_state&quot;;
+
+const SECTIONS = [
+  { id:&quot;appIdentity&quot;, num:1, title:&quot;App Identity&quot;, subtitle:&quot;Describe the app&quot;,
+    fields:[
+      { key:&quot;appName&quot;, label:&quot;App name&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. TrailMate&quot; },
+      { key:&quot;appTagline&quot;, label:&quot;App tagline&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. Your hiking companion, wherever you roam&quot; },
+      { key:&quot;purpose&quot;, label:&quot;Purpose&quot;, type:&quot;textarea&quot;, placeholder:&quot;What problem does this app solve? Why does it need to exist?&quot; },
+      { key:&quot;targetUser&quot;, label:&quot;Target user&quot;, type:&quot;text&quot;, placeholder:&quot;Who is this app built for?&quot;, suggestions:[&quot;Owner&quot;,&quot;Admin&quot;,&quot;Employee&quot;,&quot;Client&quot;,&quot;Manager&quot;,&quot;Technician&quot;] }
+    ]},
+  { id:&quot;visualSystem&quot;, num:2, title:&quot;Visual System&quot;, subtitle:&quot;Choose the look and feel&quot;,
+    fields:[
+      { key:&quot;layoutStyle&quot;, label:&quot;Layout style&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. single-page dashboard, card grid, feed&quot;, suggestions:[&quot;Single-page dashboard&quot;,&quot;Card grid&quot;,&quot;Feed&quot;,&quot;Split-panel&quot;,&quot;Wizard flow&quot;,&quot;Command console&quot;,&quot;Sidebar + detail view&quot;] },
+      { key:&quot;colorScheme&quot;, label:&quot;Color scheme&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. deep green, warm gold, parchment neutrals&quot;, suggestions:[&quot;Executive dark&quot;,&quot;Clean light&quot;,&quot;Military-owned&quot;,&quot;Luxury minimalist&quot;,&quot;Futuristic SaaS&quot;,&quot;Field-operations dashboard&quot;,&quot;Deep green &amp; brass gold&quot;,&quot;Warm ivory &amp; charcoal&quot;] },
+      { key:&quot;typography&quot;, label:&quot;Typography style&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. editorial serif headings, clean sans body&quot; },
+      { key:&quot;brandPersonality&quot;, label:&quot;Brand personality&quot;, type:&quot;text&quot;, placeholder:&quot;e.g. calm, premium, trustworthy&quot;, suggestions:[&quot;Calm &amp; premium&quot;,&quot;Bold &amp; energetic&quot;,&quot;Minimal &amp; clinical&quot;,&quot;Warm &amp; approachable&quot;,&quot;Rugged &amp; tactical&quot;,&quot;Playful &amp; friendly&quot;] },
+      { key:&quot;uiInspiration&quot;, label:&quot;UI inspiration&quot;, type:&quot;textarea&quot;, placeholder:&quot;Apps or sites that capture the feel you want&quot;, optional:true }
+    ]},
+  { id:&quot;functionMap&quot;, num:3, title:&quot;Function Map&quot;, subtitle:&quot;Map what the app does&quot;,
+    fields:[
+      { key:&quot;mainActions&quot;, label:&quot;Main user actions&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, e.g.\nCreate a trip\nLog a hike\nInvite a friend&quot; },
+      { key:&quot;coreFeatures&quot;, label:&quot;Core features&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line&quot; },
+      { key:&quot;navSections&quot;, label:&quot;Navigation sections&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, e.g.\nHome\nTrips\nProfile&quot; },
+      { key:&quot;requiredButtons&quot;, label:&quot;Required buttons&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, e.g.\nNew Trip\nSave\nInvite&quot; },
+      { key:&quot;userFlow&quot;, label:&quot;User flow&quot;, type:&quot;textarea&quot;, placeholder:&quot;Walk through the steps a user takes, start to finish&quot; }
+    ]},
+  { id:&quot;dataModel&quot;, num:4, title:&quot;Data Model&quot;, subtitle:&quot;Define the data&quot;,
+    fields:[
+      { key:&quot;dataToSave&quot;, label:&quot;What data needs to be saved&quot;, type:&quot;textarea&quot; },
+      { key:&quot;tablesNeeded&quot;, label:&quot;Tables needed&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, e.g.\ntrips\nentries&quot; },
+      { key:&quot;exampleRecords&quot;, label:&quot;Example records&quot;, type:&quot;textarea&quot;, placeholder:&quot;Show a sample row for one or two tables&quot; },
+      { key:&quot;relationships&quot;, label:&quot;Relationships between data&quot;, type:&quot;textarea&quot;, placeholder:&quot;e.g. one trip has many entries&quot; },
+      { key:&quot;authRequired&quot;, label:&quot;Whether authentication is required&quot;, type:&quot;select&quot;, options:[&quot;Yes&quot;,&quot;No&quot;] }
+    ]},
+  { id:&quot;supabaseBackend&quot;, num:5, title:&quot;Supabase Backend&quot;, subtitle:&quot;Build the backend&quot;,
+    fields:[
+      { key:&quot;tables&quot;, label:&quot;Tables&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, matching your data model&quot; },
+      { key:&quot;columns&quot;, label:&quot;Columns&quot;, type:&quot;textarea&quot;, placeholder:&quot;One line per table:\ntrips: name text, destination text\nentries: trip_id uuid, note text&quot; },
+      { key:&quot;rls&quot;, label:&quot;Row Level Security needs&quot;, type:&quot;textarea&quot;, placeholder:&quot;e.g. users can only see their own rows; public read on public tables&quot; },
+      { key:&quot;storageBuckets&quot;, label:&quot;Storage buckets&quot;, type:&quot;textarea&quot;, placeholder:&quot;One per line, e.g.\navatars\ntrip-photos&quot;, optional:true },
+      { key:&quot;authRules&quot;, label:&quot;Auth rules&quot;, type:&quot;textarea&quot;, placeholder:&quot;e.g. email/password sign up, email confirmation required&quot; },
+      { key:&quot;seedData&quot;, label:&quot;Seed data&quot;, type:&quot;textarea&quot;, placeholder:&quot;Optional: sample rows to insert on setup&quot;, optional:true }
+    ]},
+  { id:&quot;githubFrontend&quot;, num:6, title:&quot;GitHub/Vercel Frontend&quot;, subtitle:&quot;Prepare the frontend&quot;,
+    fields:[
+      { key:&quot;filesNeeded&quot;, label:&quot;Files needed&quot;, type:&quot;textarea&quot;, placeholder:&quot;Any files beyond the default set (one per line)&quot;, optional:true },
+      { key:&quot;frontendBehavior&quot;, label:&quot;Frontend behavior&quot;, type:&quot;textarea&quot; },
+      { key:&quot;pwaRequirements&quot;, label:&quot;PWA requirements&quot;, type:&quot;textarea&quot;, placeholder:&quot;e.g. installable, offline shell, home screen icon&quot; },
+      { key:&quot;mobileLayout&quot;, label:&quot;Mobile layout&quot;, type:&quot;textarea&quot; },
+      { key:&quot;deploymentTarget&quot;, label:&quot;Deployment target&quot;, type:&quot;text&quot;, placeholder:&quot;Vercel&quot;, suggestions:[&quot;GitHub Pages&quot;,&quot;Cloudflare Pages&quot;,&quot;Vercel&quot;,&quot;Netlify&quot;,&quot;Supabase&quot;,&quot;Local only&quot;] }
+    ]},
+  { id:&quot;qaTroubleshooting&quot;, num:7, title:&quot;QA and Troubleshooting&quot;, subtitle:&quot;Review the build&quot;,
+    fields:[
+      { key:&quot;knownRisks&quot;, label:&quot;Known risks&quot;, type:&quot;textarea&quot; },
+      { key:&quot;missingRequirements&quot;, label:&quot;Missing requirements&quot;, type:&quot;textarea&quot; },
+      { key:&quot;thingsToTest&quot;, label:&quot;Things to test&quot;, type:&quot;textarea&quot;, presets:[&quot;Mobile-first&quot;,&quot;Desktop-first&quot;,&quot;Offline support&quot;,&quot;Accessibility&quot;,&quot;Client handoff&quot;,&quot;Database security&quot;] },
+      { key:&quot;anvilPrompt&quot;, label:&quot;Troubleshooting prompt for ChatGPT/Anvil&quot;, type:&quot;textarea&quot;, placeholder:&quot;Optional notes to fold into the Anvil prompt&quot;, optional:true },
+      { key:&quot;bellowsPrompt&quot;, label:&quot;Troubleshooting prompt for Claude/Bellows&quot;, type:&quot;textarea&quot;, placeholder:&quot;Optional notes to fold into the Bellows prompt&quot;, optional:true }
+    ]}
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+
+function emptyState(){
+  const s = {};
+  SECTIONS.forEach(sec=&gt;{
+    s[sec.id] = {};
+    sec.fields.forEach(f=&gt;{ s[sec.id][f.key] = &quot;&quot;; });
+  });
+  return s;
+}
+
+let state = loadState();
+let view = state.__meta &amp;&amp; state.__meta.everEntered ? &quot;dashboard&quot; : &quot;home&quot;;
+let currentCardId = null;
+let currentOutputTab = &quot;overview&quot;;
+let generatedOutput = null;
+let showResetModal = false;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) { const s = emptyState(); s.__meta = { everEntered:false }; s.__qaChecks = {}; return s; }
+    const parsed = JSON.parse(raw);
+    const fresh = emptyState();
+    SECTIONS.forEach(sec=&gt;{
+      if(parsed[sec.id]){
+        sec.fields.forEach(f=&gt;{
+          if(typeof parsed[sec.id][f.key] === &quot;string&quot;) fresh[sec.id][f.key] = parsed[sec.id][f.key];
+        });
+      }
+    });
+    // Prompt notes saved before the rename (yinsenPrompt / jarvisPrompt) carry over.
+    const qaSaved = parsed.qaTroubleshooting || {};
+    const legacy = { anvilPrompt: &quot;yinsenPrompt&quot;, bellowsPrompt: &quot;jarvisPrompt&quot; };
+    Object.entries(legacy).forEach(([now, before])=&gt;{
+      if(!fresh.qaTroubleshooting[now] &amp;&amp; typeof qaSaved[before] === &quot;string&quot;) fresh.qaTroubleshooting[now] = qaSaved[before];
+    });
+    fresh.__meta = parsed.__meta || { everEntered:false };
+    fresh.__qaChecks = (parsed.__qaChecks &amp;&amp; typeof parsed.__qaChecks === &quot;object&quot;) ? parsed.__qaChecks : {};
+    return fresh;
+  }catch(e){
+    const s = emptyState(); s.__meta = { everEntered:false }; s.__qaChecks = {}; return s;
+  }
+}
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function resetState(){
+  localStorage.removeItem(STORAGE_KEY);
+  state = emptyState();
+  state.__meta = { everEntered:false };
+  state.__qaChecks = {};
+  generatedOutput = null;
+  view = &quot;home&quot;;
+  render();
+}
+
+/* ============================================================
+   HELPERS (unchanged from prior version)
+============================================================ */
+
+function esc(str){
+  return String(str||&quot;&quot;).replace(/[&amp;&lt;&gt;&quot;&#39;]/g, c=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#39;&quot;&#39;:&quot;&amp;quot;&quot;,&quot;&#39;&quot;:&quot;&amp;#39;&quot;}[c]));
+}
+
+function mdInline(str){
+  return esc(str).replace(/\*\*(.+?)\*\*/g, &quot;&lt;strong&gt;$1&lt;/strong&gt;&quot;);
+}
+
+function parseLines(text){
+  return String(text||&quot;&quot;).split(&quot;\n&quot;).map(s=&gt;s.trim()).filter(Boolean);
+}
+
+function slugify(str){
+  return String(str||&quot;&quot;).toLowerCase().trim().replace(/[^a-z0-9]+/g,&quot;_&quot;).replace(/^_+|_+$/g,&quot;&quot;) || &quot;table&quot;;
+}
+
+function fieldFilled(val){ return String(val||&quot;&quot;).trim().length &gt; 0; }
+
+function sectionStatus(sectionId){
+  const sec = SECTIONS.find(s=&gt;s.id===sectionId);
+  const data = state[sectionId] || {};
+  const required = sec.fields.filter(f=&gt;!f.optional);
+  const filledRequired = required.filter(f=&gt;fieldFilled(data[f.key]));
+  const anyFilled = sec.fields.some(f=&gt;fieldFilled(data[f.key]));
+  if(filledRequired.length === required.length) return &quot;complete&quot;;
+  if(anyFilled) return &quot;in-progress&quot;;
+  return &quot;not-started&quot;;
+}
+
+function allComplete(){
+  return SECTIONS.every(sec=&gt;sectionStatus(sec.id)===&quot;complete&quot;);
+}
+
+function completedCount(){
+  return SECTIONS.filter(sec=&gt;sectionStatus(sec.id)===&quot;complete&quot;).length;
+}
+
+function statusLabel(status){
+  return status===&quot;complete&quot; ? &quot;Complete&quot; : status===&quot;in-progress&quot; ? &quot;In progress&quot; : &quot;Not started&quot;;
+}
+
+function chipIcon(state){
+  return state===&quot;done&quot; ? &quot;✓&quot; : state===&quot;warning&quot; ? &quot;!&quot; : &quot;–&quot;;
+}
+
+function showToast(msg, type){
+  const el = document.getElementById(&quot;toast&quot;);
+  el.textContent = msg;
+  el.className = &quot;toast show&quot; + (type ? &quot; &quot; + type : &quot;&quot;);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=&gt;{ el.classList.remove(&quot;show&quot;); }, 1800);
+}
+
+function copyToClipboard(text, btnEl){
+  const done = ()=&gt;{
+    if(btnEl){
+      const original = btnEl.textContent;
+      btnEl.textContent = &quot;Copied!&quot;;
+      btnEl.classList.add(&quot;copied&quot;);
+      setTimeout(()=&gt;{ btnEl.textContent = original; btnEl.classList.remove(&quot;copied&quot;); }, 1400);
+    }
+    showToast(&quot;Copied to clipboard&quot;, &quot;success&quot;);
+  };
+  const fail = ()=&gt;{ showToast(&quot;Copy failed — select and copy manually&quot;, &quot;error&quot;); };
+  if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=&gt;fallbackCopy(text, done, fail));
+  } else {
+    fallbackCopy(text, done, fail);
+  }
+}
+
+function fallbackCopy(text, done, fail){
+  const ta = document.createElement(&quot;textarea&quot;);
+  ta.value = text; ta.style.position = &quot;fixed&quot;; ta.style.opacity = &quot;0&quot;;
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try{ ok = document.execCommand(&quot;copy&quot;); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  if(ok) done(); else if(fail) fail(); else done();
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+function goTo(newView, cardId){
+  view = newView;
+  currentCardId = cardId || null;
+  window.scrollTo(0,0);
+  render();
+}
+
+function enterApp(){
+  state.__meta.everEntered = true;
+  saveState();
+  goTo(&quot;dashboard&quot;);
+}
+
+/* ============================================================
+   PACKAGE STATUS — the six status indicators used across the
+   sidebar, review screen, and the Overview tab
+============================================================ */
+
+function computePackageStatus(){
+  const specComplete = [&quot;appIdentity&quot;,&quot;visualSystem&quot;,&quot;functionMap&quot;].every(id=&gt;sectionStatus(id)===&quot;complete&quot;);
+  const dataReady = [&quot;dataModel&quot;,&quot;supabaseBackend&quot;,&quot;githubFrontend&quot;].every(id=&gt;sectionStatus(id)===&quot;complete&quot;);
+  const complete = allComplete();
+  const qaComplete = sectionStatus(&quot;qaTroubleshooting&quot;)===&quot;complete&quot;;
+  return [
+    { id:&quot;spec&quot;, label:&quot;Spec complete&quot;, state: specComplete ? &quot;done&quot; : &quot;pending&quot; },
+    { id:&quot;files&quot;, label:&quot;Files generated&quot;, state: generatedOutput ? &quot;done&quot; : (dataReady ? &quot;pending&quot; : &quot;pending&quot;) },
+    { id:&quot;sql&quot;, label:&quot;SQL generated&quot;, state: generatedOutput ? &quot;done&quot; : &quot;pending&quot; },
+    { id:&quot;github&quot;, label:&quot;Ready for GitHub&quot;, state: (complete &amp;&amp; generatedOutput) ? &quot;done&quot; : &quot;pending&quot; },
+    { id:&quot;vercel&quot;, label:&quot;Ready for Vercel&quot;, state: (complete &amp;&amp; generatedOutput) ? &quot;done&quot; : &quot;pending&quot; },
+    { id:&quot;qa&quot;, label:&quot;QA required&quot;, state: qaComplete ? &quot;done&quot; : &quot;warning&quot; }
+  ];
+}
+
+/* ============================================================
+   GENERATION LOGIC — spec, files, SQL, instructions, QA, handoff
+============================================================ */
+
+function parseTableColumnsText(text){
+  const map = {};
+  parseLines(text).forEach(line=&gt;{
+    const idx = line.indexOf(&quot;:&quot;);
+    if(idx === -1) return;
+    const table = slugify(line.slice(0, idx));
+    const cols = line.slice(idx+1).split(&quot;,&quot;).map(s=&gt;s.trim()).filter(Boolean).map(colDef=&gt;{
+      const parts = colDef.split(/\s+/);
+      const name = slugify(parts[0]);
+      const type = parts.slice(1).join(&quot; &quot;) || &quot;text&quot;;
+      return { name, type };
+    });
+    map[table] = cols;
+  });
+  return map;
+}
+
+function getAllTableNames(){
+  const dm = state.dataModel, sb = state.supabaseBackend;
+  const fromSb = parseLines(sb.tables).map(slugify);
+  const fromDm = parseLines(dm.tablesNeeded).map(slugify);
+  const seen = new Set();
+  const all = [];
+  fromSb.concat(fromDm).forEach(t=&gt;{ if(!seen.has(t)){ seen.add(t); all.push(t); } });
+  return all.length ? all : [&quot;items&quot;];
+}
+
+function buildProjectSpec(){
+  const ai = state.appIdentity, vs = state.visualSystem, fm = state.functionMap, dm = state.dataModel, qa = state.qaTroubleshooting;
+  const lines = [];
+  lines.push(`${ai.appName || &quot;Untitled App&quot;}`);
+  lines.push(ai.appTagline ? `&quot;${ai.appTagline}&quot;` : &quot;&quot;);
+  lines.push(&quot;&quot;);
+  lines.push(&quot;PURPOSE&quot;);
+  lines.push(ai.purpose || &quot;—&quot;);
+  lines.push(&quot;&quot;);
+  lines.push(&quot;TARGET USER&quot;);
+  lines.push(ai.targetUser || &quot;—&quot;);
+  lines.push(&quot;&quot;);
+  lines.push(&quot;VISUAL DIRECTION&quot;);
+  lines.push(`Layout: ${vs.layoutStyle || &quot;—&quot;}`);
+  lines.push(`Color scheme: ${vs.colorScheme || &quot;—&quot;}`);
+  lines.push(`Typography: ${vs.typography || &quot;—&quot;}`);
+  lines.push(`Brand personality: ${vs.brandPersonality || &quot;—&quot;}`);
+  if(vs.uiInspiration) lines.push(`Inspiration: ${vs.uiInspiration}`);
+  lines.push(&quot;&quot;);
+  lines.push(&quot;CORE FUNCTIONALITY&quot;);
+  lines.push(&quot;Main actions: &quot; + (parseLines(fm.mainActions).join(&quot;, &quot;) || &quot;—&quot;));
+  lines.push(&quot;Core features: &quot; + (parseLines(fm.coreFeatures).join(&quot;, &quot;) || &quot;—&quot;));
+  lines.push(&quot;Navigation: &quot; + (parseLines(fm.navSections).join(&quot;, &quot;) || &quot;—&quot;));
+  lines.push(&quot;Buttons: &quot; + (parseLines(fm.requiredButtons).join(&quot;, &quot;) || &quot;—&quot;));
+  lines.push(&quot;&quot;);
+  lines.push(&quot;User flow: &quot; + (fm.userFlow || &quot;—&quot;));
+  lines.push(&quot;&quot;);
+  lines.push(&quot;DATA MODEL&quot;);
+  lines.push(&quot;Data saved: &quot; + (dm.dataToSave || &quot;—&quot;));
+  lines.push(&quot;Tables: &quot; + (parseLines(dm.tablesNeeded).join(&quot;, &quot;) || &quot;—&quot;));
+  lines.push(&quot;Relationships: &quot; + (dm.relationships || &quot;—&quot;));
+  lines.push(&quot;Authentication required: &quot; + (dm.authRequired || &quot;—&quot;));
+  lines.push(&quot;&quot;);
+  lines.push(&quot;QA NOTES&quot;);
+  lines.push(&quot;Known risks: &quot; + (qa.knownRisks || &quot;—&quot;));
+  lines.push(&quot;Missing requirements: &quot; + (qa.missingRequirements || &quot;—&quot;));
+  lines.push(&quot;Things to test: &quot; + (qa.thingsToTest || &quot;—&quot;));
+  return lines.join(&quot;\n&quot;);
+}
+
+function buildClientHandoffSummary(){
+  const ai = state.appIdentity, fm = state.functionMap, dm = state.dataModel, gf = state.githubFrontend;
+  const authRequired = dm.authRequired === &quot;Yes&quot;;
+  const lines = [];
+  lines.push(`Here&#39;s what we built: ${ai.appName || &quot;your app&quot;}.`);
+  lines.push(&quot;&quot;);
+  lines.push(ai.purpose ? `${ai.appName || &quot;It&quot;} ${ai.purpose[0].toLowerCase()+ai.purpose.slice(1)}`.replace(/\.$/,&quot;&quot;) + `, built for ${ai.targetUser || &quot;your users&quot;}.` : `Built for ${ai.targetUser || &quot;your users&quot;}.`);
+  lines.push(&quot;&quot;);
+  const features = parseLines(fm.coreFeatures);
+  if(features.length){
+    lines.push(&quot;What it does:&quot;);
+    features.forEach(f=&gt;lines.push(`  • ${f}`));
+    lines.push(&quot;&quot;);
+  }
+  lines.push(&quot;What&#39;s in this package:&quot;);
+  lines.push(&quot;  • A complete, working web app (index.html, styles.css, app.js) styled to your Visual System card&quot;);
+  lines.push(&quot;  • A PWA manifest and offline shell, so it can be installed like a native app on phones&quot;);
+  if(authRequired){
+    lines.push(&quot;  • Supabase database and login setup, ready to connect once you run the included SQL&quot;);
+  } else {
+    lines.push(&quot;  • No login system — this app does not require accounts, per your Data Model answers&quot;);
+  }
+  lines.push(&quot;  • Step-by-step instructions for GitHub, Vercel, and Supabase&quot;);
+  lines.push(&quot;  • A QA test script and mobile install checklist to confirm everything works before you share it&quot;);
+  lines.push(&quot;&quot;);
+  lines.push(`Deployment target: ${gf.deploymentTarget || &quot;Vercel&quot;}.`);
+  lines.push(&quot;&quot;);
+  lines.push(&quot;Next steps: run through the QA &amp; Troubleshooting tab, deploy using the Deployment tab, then share the live link.&quot;);
+  return lines.join(&quot;\n&quot;);
+}
+
+function buildIndexHtml(){
+  const ai = state.appIdentity, fm = state.functionMap;
+  const navItems = parseLines(fm.navSections);
+  const buttons = parseLines(fm.requiredButtons);
+  const name = ai.appName || &quot;My App&quot;;
+  const tagline = ai.appTagline || &quot;&quot;;
+  const navHtml = navItems.map((n,i)=&gt;`      &lt;button class=&quot;nav-link${i===0?&quot; active&quot;:&quot;&quot;}&quot; data-section=&quot;${slugify(n)}&quot;&gt;${esc(n)}&lt;/button&gt;`).join(&quot;\n&quot;);
+  const sectionsHtml = (navItems.length?navItems:[&quot;Home&quot;]).map((n,i)=&gt;`
+    &lt;section id=&quot;${slugify(n)}&quot; class=&quot;view${i===0?&quot; active&quot;:&quot;&quot;}&quot;&gt;
+      &lt;h2&gt;${esc(n)}&lt;/h2&gt;
+      &lt;p class=&quot;muted&quot;&gt;Build out the &quot;${esc(n)}&quot; section here.&lt;/p&gt;
+    &lt;/section&gt;`).join(&quot;\n&quot;);
+  const buttonsHtml = buttons.map(b=&gt;`      &lt;button class=&quot;btn btn-primary&quot; data-action=&quot;${slugify(b)}&quot;&gt;${esc(b)}&lt;/button&gt;`).join(&quot;\n&quot;);
+  return `&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+  &lt;title&gt;${esc(name)}&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;${esc(tagline)}&quot;&gt;
+  &lt;link rel=&quot;manifest&quot; href=&quot;manifest.webmanifest&quot;&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#2b4732&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;app-shell&quot;&gt;
+    &lt;header class=&quot;topbar&quot;&gt;
+      &lt;div class=&quot;brand&quot;&gt;${esc(name)}&lt;/div&gt;
+      &lt;nav class=&quot;nav&quot;&gt;
+${navHtml || &#39;      &lt;button class=&quot;nav-link active&quot; data-section=&quot;home&quot;&gt;Home&lt;/button&gt;&#39;}
+      &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main class=&quot;content&quot;&gt;
+${sectionsHtml}
+    &lt;/main&gt;
+
+    &lt;div class=&quot;actions-bar&quot;&gt;
+${buttonsHtml || &#39;      &lt;!-- Add buttons from your Function Map here --&gt;&#39;}
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- If your Data Model requires authentication, add the Supabase client library here --&gt;
+  &lt;!-- &lt;script src=&quot;https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2&quot;&gt;&lt;\/script&gt; --&gt;
+  &lt;script src=&quot;app.js&quot;&gt;&lt;\/script&gt;
+  &lt;script&gt;
+    if (&#39;serviceWorker&#39; in navigator) {
+      window.addEventListener(&#39;load&#39;, () =&gt; navigator.serviceWorker.register(&#39;sw.js&#39;));
+    }
+  &lt;\/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;`;
+}
+
+function buildStylesCss(){
+  const vs = state.visualSystem;
+  return `/*
+  Visual system notes from your ForgeHQ build:
+  Layout style: ${vs.layoutStyle || &quot;—&quot;}
+  Color scheme: ${vs.colorScheme || &quot;—&quot;}
+  Typography: ${vs.typography || &quot;—&quot;}
+  Brand personality: ${vs.brandPersonality || &quot;—&quot;}
+  Adjust the variables below to match your intended palette.
+*/
+:root{
+  --primary: #2b4732;
+  --accent: #c9a35a;
+  --bg: #f6f2e8;
+  --text: #26251f;
+  --card-bg: #ffffff;
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 24px; background:var(--primary); color:#fff;
+}
+.brand{ font-weight:700; font-size:18px; }
+.nav{ display:flex; gap:8px; flex-wrap:wrap; }
+.nav-link{
+  background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff;
+  padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px;
+}
+.nav-link.active{ background:rgba(255,255,255,0.18); }
+
+.content{ padding:32px 24px; max-width:900px; margin:0 auto; }
+.view{ display:none; }
+.view.active{ display:block; }
+.muted{ color:#77746a; }
+
+.actions-bar{
+  position:sticky; bottom:0; display:flex; gap:10px; flex-wrap:wrap;
+  padding:16px 24px; background:var(--card-bg); border-top:1px solid rgba(0,0,0,0.08);
+}
+.btn{
+  border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;
+}
+.btn-primary{ background:var(--accent); color:var(--primary); }
+.btn-primary:hover{ opacity:0.9; }
+`;
+}
+
+function buildAppJs(){
+  const fm = state.functionMap, dm = state.dataModel, ai = state.appIdentity;
+  const authRequired = dm.authRequired === &quot;Yes&quot;;
+  const buttons = parseLines(fm.requiredButtons);
+  const navItems = parseLines(fm.navSections);
+  const buttonHandlers = buttons.map(b=&gt;`    &quot;${slugify(b)}&quot;: () =&gt; {
+      // TODO: implement &quot;${b}&quot;
+      console.log(&quot;${b} clicked&quot;);
+    }`).join(&quot;,\n&quot;);
+
+  let supabasePart = &quot;&quot;;
+  if(authRequired){
+    supabasePart = `
+// --- Supabase setup ---
+// 1. Uncomment the supabase-js &lt;script&gt; tag in index.html
+// 2. Replace the placeholders below with your project&#39;s URL and anon key (see .env.example)
+const SUPABASE_URL = &quot;https://YOUR-PROJECT.supabase.co&quot;;
+const SUPABASE_ANON_KEY = &quot;YOUR-ANON-KEY&quot;;
+// const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function signUp(email, password){
+  // const { data, error } = await supabase.auth.signUp({ email, password });
+  // return { data, error };
+}
+
+async function signIn(email, password){
+  // const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  // return { data, error };
+}
+`;
+  }
+
+  return `// ${ai.appName || &quot;App&quot;} — generated by ForgeHQ
+${supabasePart}
+// --- Local progress storage (works even without Supabase) ---
+const STORE_KEY = &quot;${slugify(ai.appName || &quot;app&quot;)}_local_state&quot;;
+function loadLocal(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; }
+}
+function saveLocal(data){
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+}
+
+// --- Navigation between sections ---
+const navLinks = document.querySelectorAll(&quot;.nav-link&quot;);
+const views = document.querySelectorAll(&quot;.view&quot;);
+navLinks.forEach(link=&gt;{
+  link.addEventListener(&quot;click&quot;, ()=&gt;{
+    navLinks.forEach(l=&gt;l.classList.remove(&quot;active&quot;));
+    views.forEach(v=&gt;v.classList.remove(&quot;active&quot;));
+    link.classList.add(&quot;active&quot;);
+    const target = document.getElementById(link.dataset.section);
+    if(target) target.classList.add(&quot;active&quot;);
+  });
+});
+
+// --- Button actions (from your Function Map: ${navItems.join(&quot;, &quot;) || &quot;—&quot;}) ---
+const actions = {
+${buttonHandlers || &#39;    // Add your required buttons in the Function Map card to generate handlers here&#39;}
+};
+
+document.querySelectorAll(&quot;[data-action]&quot;).forEach(btn=&gt;{
+  btn.addEventListener(&quot;click&quot;, ()=&gt;{
+    const handler = actions[btn.dataset.action];
+    if(handler) handler();
+  });
+});
+`;
+}
+
+function buildManifest(){
+  const ai = state.appIdentity;
+  const name = ai.appName || &quot;My App&quot;;
+  return JSON.stringify({
+    name: name,
+    short_name: name.slice(0,12),
+    description: ai.appTagline || &quot;&quot;,
+    start_url: &quot;.&quot;,
+    display: &quot;standalone&quot;,
+    background_color: &quot;#f6f2e8&quot;,
+    theme_color: &quot;#2b4732&quot;,
+    orientation: &quot;portrait-primary&quot;,
+    icons: [
+      { src: &quot;icon-192.png&quot;, sizes: &quot;192x192&quot;, type: &quot;image/png&quot; },
+      { src: &quot;icon-512.png&quot;, sizes: &quot;512x512&quot;, type: &quot;image/png&quot; }
+    ]
+  }, null, 2);
+}
+
+function buildServiceWorker(){
+  const ai = state.appIdentity;
+  const cacheName = slugify(ai.appName || &quot;app&quot;) + &quot;-shell-v1&quot;;
+  return `const CACHE_NAME = &quot;${cacheName}&quot;;
+const APP_SHELL = [
+  &quot;./&quot;,
+  &quot;./index.html&quot;,
+  &quot;./styles.css&quot;,
+  &quot;./app.js&quot;,
+  &quot;./manifest.webmanifest&quot;
+];
+
+self.addEventListener(&quot;install&quot;, (event) =&gt; {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =&gt; cache.addAll(APP_SHELL))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener(&quot;activate&quot;, (event) =&gt; {
+  event.waitUntil(
+    caches.keys().then((keys) =&gt;
+      Promise.all(keys.filter((k) =&gt; k !== CACHE_NAME).map((k) =&gt; caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener(&quot;fetch&quot;, (event) =&gt; {
+  event.respondWith(
+    caches.match(event.request).then((cached) =&gt; cached || fetch(event.request))
+  );
+});
+`;
+}
+
+function buildSupabaseSql(){
+  const dm = state.dataModel, sb = state.supabaseBackend;
+  const authRequired = dm.authRequired === &quot;Yes&quot;;
+  const tables = getAllTableNames();
+  const columnsMap = parseTableColumnsText(sb.columns);
+  const buckets = parseLines(sb.storageBuckets);
+  const rlsNotes = sb.rls || &quot;&quot;;
+  const wantsPublicRead = /public/i.test(rlsNotes) &amp;&amp; /read/i.test(rlsNotes);
+
+  const parts = [];
+  parts.push(`-- ForgeHQ Supabase SQL
+-- Generated for: ${state.appIdentity.appName || &quot;Untitled App&quot;}
+-- Review before running in the Supabase SQL editor.
+
+-- Shared trigger to keep updated_at current
+create or replace function public.set_updated_at()
+returns trigger as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$ language plpgsql;
+`);
+
+  tables.forEach(table=&gt;{
+    const cols = columnsMap[table] || [];
+    const colLines = cols.map(c=&gt;`  ${c.name} ${c.type},`).join(&quot;\n&quot;);
+    parts.push(`-- Table: ${table}
+create table if not exists public.${table} (
+  id uuid primary key default gen_random_uuid(),${authRequired ? `\n  user_id uuid references auth.users(id) on delete cascade,` : &quot;&quot;}
+${colLines ? colLines + &quot;\n&quot; : &quot;&quot;}  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists set_${table}_updated_at on public.${table};
+create trigger set_${table}_updated_at
+  before update on public.${table}
+  for each row execute function public.set_updated_at();
+
+alter table public.${table} enable row level security;
+`);
+
+    if(authRequired){
+      parts.push(`create policy &quot;${table}_select_own&quot; on public.${table}
+  for select using (auth.uid() = user_id);
+
+create policy &quot;${table}_insert_own&quot; on public.${table}
+  for insert with check (auth.uid() = user_id);
+
+create policy &quot;${table}_update_own&quot; on public.${table}
+  for update using (auth.uid() = user_id);
+
+create policy &quot;${table}_delete_own&quot; on public.${table}
+  for delete using (auth.uid() = user_id);
+`);
+      if(wantsPublicRead){
+        parts.push(`-- Additional public read access, per your RLS notes: &quot;${rlsNotes}&quot;
+create policy &quot;${table}_public_read&quot; on public.${table}
+  for select using (true);
+`);
+      }
+    } else {
+      parts.push(`-- No authentication required — public read access
+create policy &quot;${table}_public_read&quot; on public.${table}
+  for select using (true);
+
+-- No authentication required — open write access (tighten this before production)
+create policy &quot;${table}_public_write&quot; on public.${table}
+  for insert with check (true);
+`);
+    }
+  });
+
+  if(buckets.length){
+    parts.push(`-- Storage buckets`);
+    buckets.forEach(b=&gt;{
+      const bucket = slugify(b).replace(/_/g,&quot;-&quot;);
+      parts.push(`insert into storage.buckets (id, name, public)
+values (&#39;${bucket}&#39;, &#39;${bucket}&#39;, ${authRequired ? &quot;false&quot; : &quot;true&quot;})
+on conflict (id) do nothing;
+
+create policy &quot;${bucket.replace(/-/g,&quot;_&quot;)}_access&quot; on storage.objects
+  for select using (bucket_id = &#39;${bucket}&#39;);
+`);
+    });
+  }
+
+  if(sb.authRules){
+    parts.push(`-- Auth rules (configure in Supabase Authentication settings, not pure SQL):
+-- ${sb.authRules.split(&quot;\n&quot;).join(&quot;\n-- &quot;)}
+`);
+  }
+
+  if(sb.seedData){
+    parts.push(`-- Seed data (review column names/types before running)
+${sb.seedData}
+`);
+  }
+
+  return parts.join(&quot;\n&quot;);
+}
+
+function buildVercelJson(){
+  return JSON.stringify({
+    cleanUrls: true,
+    trailingSlash: false,
+    headers: [
+      { source: &quot;/sw.js&quot;, headers: [{ key: &quot;Cache-Control&quot;, value: &quot;no-cache&quot; }] },
+      { source: &quot;/manifest.webmanifest&quot;, headers: [{ key: &quot;Content-Type&quot;, value: &quot;application/manifest+json&quot; }] }
+    ]
+  }, null, 2);
+}
+
+function buildEnvExample(){
+  const dm = state.dataModel;
+  const authRequired = dm.authRequired === &quot;Yes&quot;;
+  if(!authRequired){
+    return `# This app&#39;s Data Model marks authentication as NOT required, so no
+# Supabase credentials are needed. This file is included for reference
+# in case that changes later.
+#
+# SUPABASE_URL=
+# SUPABASE_ANON_KEY=
+`;
+  }
+  return `# ForgeHQ reference file.
+# This app is plain static HTML/JS with no build step, so these values
+# are NOT read automatically from this file at runtime.
+# Paste them directly into the SUPABASE_URL / SUPABASE_ANON_KEY constants
+# near the top of app.js instead. Find both values in your Supabase
+# project under Project Settings -&gt; API.
+
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_ANON_KEY=YOUR-ANON-KEY
+`;
+}
+
+function buildGithubSteps(){
+  return [
+    `Create a new GitHub repository for your project (e.g. from **github.com/new**).`,
+    `Add all files from the Package Files tab to the repository, keeping the filenames exactly as shown.`,
+    `Commit and push to the **main** branch.`
+  ];
+}
+
+function buildVercelSteps(){
+  const gf = state.githubFrontend;
+  return [
+    `Go to **vercel.com/new** and import the GitHub repository.`,
+    `Deploy with the default static settings — no build command or output directory is required.`,
+    `Once deployed, open the live URL and confirm the app loads correctly on ${gf.deploymentTarget || &quot;Vercel&quot;}.`,
+    `vercel.json is already included in the package to set caching headers for the service worker and manifest.`
+  ];
+}
+
+function buildSupabaseSteps(){
+  const dm = state.dataModel;
+  if(dm.authRequired !== &quot;Yes&quot;){
+    return [`Not required — this app&#39;s Data Model marks authentication as not needed, so no Supabase project is necessary.`];
+  }
+  return [
+    `Create a new project at **supabase.com/dashboard**.`,
+    `Open the Supabase SQL editor, paste the contents of **supabase.sql**, and run it.`,
+    `In Supabase, go to **Project Settings -&gt; API** and copy your Project URL and anon public key.`,
+    `Paste those values into the SUPABASE_URL and SUPABASE_ANON_KEY constants in **app.js**, then uncomment the supabase-js script tag in **index.html**.`,
+    `Commit the change — Vercel will redeploy automatically.`
+  ];
+}
+
+function buildDeploymentChecklistMd(){
+  const ai = state.appIdentity;
+  const github = buildGithubSteps();
+  const vercel = buildVercelSteps();
+  const supabase = buildSupabaseSteps();
+  const toMd = (arr)=&gt;arr.map(s=&gt;`- [ ] ${s}`).join(&quot;\n&quot;);
+  return `# Deployment Checklist — ${ai.appName || &quot;Untitled App&quot;}
+
+## GitHub
+${toMd(github)}
+
+## Vercel
+${toMd(vercel)}
+
+## Supabase
+${toMd(supabase)}
+
+## QA before launch
+- [ ] Run the QA Test Script (QA &amp; Troubleshooting tab)
+- [ ] Complete the Mobile PWA Install Test
+- [ ] Confirm the live URL works on both desktop and mobile
+`;
+}
+
+function buildQaTestScript(){
+  const fm = state.functionMap, dm = state.dataModel, gf = state.githubFrontend, vs = state.visualSystem;
+  const authRequired = dm.authRequired === &quot;Yes&quot;;
+  const navItems = parseLines(fm.navSections);
+  const buttons = parseLines(fm.requiredButtons);
+
+  const desktop = [
+    `Load the app in a desktop browser at a wide viewport and confirm the layout matches: ${vs.layoutStyle || &quot;the intended layout style&quot;}.`,
+    `Confirm colors and type match the Visual System card: ${vs.colorScheme || &quot;—&quot;} / ${vs.typography || &quot;—&quot;}.`,
+    `Resize the browser window and confirm the layout doesn&#39;t break at in-between widths.`
+  ];
+
+  const mobile = [
+    `Load the app on a real phone (not just a resized browser window).`,
+    `Confirm the mobile layout matches: ${gf.mobileLayout || &quot;the intended mobile layout&quot;}.`,
+    `Check that touch targets (buttons, links) are large enough to tap reliably.`
+  ];
+
+  const navigation = (navItems.length ? navItems : [&quot;Home&quot;]).map(n=&gt;
+    `Click &quot;${n}&quot; in navigation and confirm the correct section is shown.`
+  );
+
+  const buttonTests = (buttons.length ? buttons : [&quot;(no buttons defined in Function Map yet)&quot;]).map(b=&gt;
+    `Click &quot;${b}&quot; and confirm it triggers the intended action.`
+  );
+
+  const supabaseTests = authRequired ? [
+    `Sign up with a new test account and confirm it succeeds.`,
+    `Sign out and sign back in with the same account.`,
+    `Create a row as one user and confirm a second test account cannot see it (RLS check).`,
+    `Confirm data persists after a page reload.`
+  ] : [
+    `Not applicable — this app&#39;s Data Model marks authentication as not required.`
+  ];
+
+  const offlinePwa = [
+    `Install the app to a phone home screen (see the Mobile PWA Install Test).`,
+    `Turn on airplane mode after the first visit and reload — confirm the app shell still loads.`,
+    `Confirm the manifest theme color and icon appear correctly when installed.`
+  ];
+
+  return { desktop, mobile, navigation, buttons: buttonTests, supabase: supabaseTests, offlinePwa };
+}
+
+function buildMobilePwaChecklist(){
+  return [
+    `iOS Safari: Share -&gt; Add to Home Screen -&gt; confirm the name and icon are correct.`,
+    `Android Chrome: menu -&gt; Install app (or Add to Home Screen) -&gt; confirm the name and icon are correct.`,
+    `Open the installed app and confirm it launches in standalone mode (no browser address bar).`,
+    `Confirm the app shell loads even with no network connection after the first visit.`,
+    `Confirm screen orientation behaves as expected for this app.`
+  ];
+}
+
+function buildTroubleshootingPromptsMd(){
+  const ai = state.appIdentity;
+  return `# Troubleshooting Prompts — ${ai.appName || &quot;Untitled App&quot;}
+
+## A — Anvil / ChatGPT Prompt
+
+${buildAnvilPrompt()}
+
+---
+
+## B — Bellows / Claude Prompt
+
+${buildBellowsPrompt()}
+`;
+}
+
+function buildReadme(){
+  const ai = state.appIdentity, gf = state.githubFrontend;
+  return `# ${ai.appName || &quot;My App&quot;}
+
+${ai.appTagline || &quot;&quot;}
+
+## About
+
+${ai.purpose || &quot;—&quot;}
+
+## Deployment target
+
+${gf.deploymentTarget || &quot;Vercel&quot;}
+
+## Package contents
+
+- \`index.html\` — app shell and structure
+- \`styles.css\` — visual system
+- \`app.js\` — navigation and button logic
+- \`manifest.webmanifest\` — PWA manifest
+- \`sw.js\` — offline app shell caching
+- \`supabase.sql\` — database tables, RLS policies, and triggers
+- \`vercel.json\` — deployment configuration
+- \`.env.example\` — reference list of environment values
+- \`deployment-checklist.md\` — step-by-step launch checklist
+- \`troubleshooting-prompts.md\` — ready-to-paste QA prompts
+
+## Setup
+
+1. Push these files to a new GitHub repository.
+2. Import the repository into Vercel and deploy.
+3. If your data model requires Supabase, follow the Supabase steps in \`deployment-checklist.md\`.
+4. Open the deployed URL and run through the QA Test Script before sharing the link.
+
+Generated with ForgeHQ — Prompt. Forge. Deploy.
+`;
+}
+
+function buildAnvilPrompt(){
+  const ai = state.appIdentity, qa = state.qaTroubleshooting, dm = state.dataModel;
+  return `You are Anvil, acting as CTO and QA lead. I&#39;ve generated a web app called &quot;${ai.appName || &quot;this app&quot;}&quot; using ForgeHQ. Inspect the following for issues:
+
+- Overall functionality against its intended purpose: ${ai.purpose || &quot;—&quot;}
+- Supabase connection issues (auth, RLS policies, table/column mismatches)${dm.authRequired === &quot;Yes&quot; ? &quot;&quot; : &quot; (note: this app does not require authentication)&quot;}
+- Broken buttons or dead-end navigation
+- Missing or incomplete JavaScript logic in app.js
+- Mobile layout and responsiveness issues
+- PWA readiness: manifest.webmanifest, sw.js, installability, offline app shell behavior
+- Deployment problems on Vercel
+
+Known risks flagged during planning: ${qa.knownRisks || &quot;none noted&quot;}
+Missing requirements flagged during planning: ${qa.missingRequirements || &quot;none noted&quot;}
+Things to test: ${qa.thingsToTest || &quot;none noted&quot;}
+
+${qa.anvilPrompt ? &quot;Additional notes: &quot; + qa.anvilPrompt : &quot;&quot;}
+
+Give me a clear list of what&#39;s broken, what&#39;s missing, and what to fix first.`;
+}
+
+function buildBellowsPrompt(){
+  const ai = state.appIdentity, qa = state.qaTroubleshooting;
+  return `You are Bellows, acting as product engineer. Here is the generated code for &quot;${ai.appName || &quot;this app&quot;}&quot; (index.html, styles.css, app.js, manifest.webmanifest, sw.js). Patch, refactor, or improve this code while:
+
+- Preserving all existing functionality and the current file structure
+- Keeping it framework-free (plain HTML/CSS/JS) unless I explicitly ask otherwise
+- Keeping it a clean, copy-paste-ready set of files for GitHub/Vercel
+- Not introducing a backend or API key requirement unless I&#39;ve asked for Supabase integration
+- Fixing any issues from this QA pass: ${qa.knownRisks || &quot;none noted&quot;}; missing requirements: ${qa.missingRequirements || &quot;none noted&quot;}
+
+${qa.bellowsPrompt ? &quot;Additional notes: &quot; + qa.bellowsPrompt : &quot;&quot;}
+
+Return the complete corrected files, clearly labeled, ready to paste back into the repo.`;
+}
+
+/* Ordered list of every file in the deployment package, each with a
+   short description for the file card UI. */
+function buildFilesList(){
+  return [
+    { name:&quot;README.md&quot;, description:&quot;Project overview and setup instructions for GitHub.&quot;, content: buildReadme() },
+    { name:&quot;index.html&quot;, description:&quot;App shell, structure, and navigation markup.&quot;, content: buildIndexHtml() },
+    { name:&quot;styles.css&quot;, description:&quot;Visual system and layout styling.&quot;, content: buildStylesCss() },
+    { name:&quot;app.js&quot;, description:&quot;Navigation, button logic, and Supabase client wiring.&quot;, content: buildAppJs() },
+    { name:&quot;manifest.webmanifest&quot;, description:&quot;PWA manifest for installability.&quot;, content: buildManifest() },
+    { name:&quot;sw.js&quot;, description:&quot;Service worker for offline app shell caching.&quot;, content: buildServiceWorker() },
+    { name:&quot;supabase.sql&quot;, description:&quot;Table definitions, RLS policies, and triggers for Supabase.&quot;, content: buildSupabaseSql() },
+    { name:&quot;vercel.json&quot;, description:&quot;Vercel deployment configuration.&quot;, content: buildVercelJson() },
+    { name:&quot;.env.example&quot;, description:&quot;Reference list of environment values needed for Supabase.&quot;, content: buildEnvExample() },
+    { name:&quot;deployment-checklist.md&quot;, description:&quot;Step-by-step launch checklist for GitHub, Vercel, and Supabase.&quot;, content: buildDeploymentChecklistMd() },
+    { name:&quot;troubleshooting-prompts.md&quot;, description:&quot;Ready-to-paste prompts for Anvil (ChatGPT) and Bellows (Claude) QA passes.&quot;, content: buildTroubleshootingPromptsMd() }
+  ];
+}
+
+function generateOutput(){
+  generatedOutput = {
+    spec: buildProjectSpec(),
+    clientHandoff: buildClientHandoffSummary(),
+    files: buildFilesList(),
+    githubSteps: buildGithubSteps(),
+    vercelSteps: buildVercelSteps(),
+    supabaseSteps: buildSupabaseSteps(),
+    qaScript: buildQaTestScript(),
+    pwaChecklist: buildMobilePwaChecklist(),
+    anvilPrompt: buildAnvilPrompt(),
+    bellowsPrompt: buildBellowsPrompt()
+  };
+}
+
+/* ============================================================
+   ZIP EXPORT — minimal dependency-free ZIP (store method) so the
+   whole package can be downloaded as one file in-browser.
+============================================================ */
+
+const CRC_TABLE = (function(){
+  const table = [];
+  for(let n=0;n&lt;256;n++){
+    let c = n;
+    for(let k=0;k&lt;8;k++){ c = (c &amp; 1) ? (0xEDB88320 ^ (c &gt;&gt;&gt; 1)) : (c &gt;&gt;&gt; 1); }
+    table[n] = c &gt;&gt;&gt; 0;
+  }
+  return table;
+})();
+
+function crc32(bytes){
+  let crc = 0 ^ -1;
+  for(let i=0;i&lt;bytes.length;i++){
+    crc = (crc &gt;&gt;&gt; 8) ^ CRC_TABLE[(crc ^ bytes[i]) &amp; 0xFF];
+  }
+  return (crc ^ -1) &gt;&gt;&gt; 0;
+}
+
+function dosDateTime(date){
+  const time = ((date.getHours() &amp; 0x1f) &lt;&lt; 11) | ((date.getMinutes() &amp; 0x3f) &lt;&lt; 5) | (Math.floor(date.getSeconds()/2) &amp; 0x1f);
+  const d = (((date.getFullYear()-1980) &amp; 0x7f) &lt;&lt; 9) | (((date.getMonth()+1) &amp; 0xf) &lt;&lt; 5) | (date.getDate() &amp; 0x1f);
+  return { time, d };
+}
+
+function buildZipBlob(fileEntries){
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  const { time, d } = dosDateTime(new Date());
+
+  fileEntries.forEach(f=&gt;{
+    const nameBytes = encoder.encode(f.name);
+    const dataBytes = encoder.encode(f.content);
+    const crc = crc32(dataBytes);
+    const size = dataBytes.length;
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, time, true);
+    lv.setUint16(12, d, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+    localParts.push(localHeader, dataBytes);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, time, true);
+    cv.setUint16(14, d, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+    centralParts.push(centralHeader);
+
+    offset += localHeader.length + dataBytes.length;
+  });
+
+  const centralSize = centralParts.reduce((a,p)=&gt;a+p.length, 0);
+  const centralOffset = offset;
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, fileEntries.length, true);
+  ev.setUint16(10, fileEntries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, centralOffset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type:&quot;application/zip&quot; });
+}
+
+function downloadZipPackage(){
+  if(!generatedOutput) return;
+  const blob = buildZipBlob(generatedOutput.files.map(f=&gt;({ name:f.name, content:f.content })));
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement(&quot;a&quot;);
+  a.href = url;
+  a.download = slugify(state.appIdentity.appName || &quot;forgehq-package&quot;) + &quot;.zip&quot;;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=&gt;URL.revokeObjectURL(url), 4000);
+  showToast(&quot;ZIP package downloaded&quot;, &quot;success&quot;);
+}
+
+/* ============================================================
+   RENDERING
+============================================================ */
+
+function render(){
+  const app = document.getElementById(&quot;app&quot;);
+  if(view === &quot;home&quot;){
+    app.innerHTML = renderHome();
+    bindHome();
+    return;
+  }
+  app.innerHTML = renderShell();
+  bindShell();
+}
+
+function renderHome(){
+  return `
+  &lt;div class=&quot;home&quot;&gt;
+    &lt;div class=&quot;home-card&quot;&gt;
+      &lt;div class=&quot;home-mark&quot;&gt;F&lt;/div&gt;
+      &lt;h1&gt;ForgeHQ&lt;/h1&gt;
+      &lt;div class=&quot;home-tagline&quot;&gt;Prompt. Forge. Deploy.&lt;/div&gt;
+      &lt;p class=&quot;home-desc&quot;&gt;ForgeHQ is a structured command center for turning app ideas into a real, exportable deployment package. Work through seven focused cards, then generate a complete GitHub + Vercel + Supabase package in one pass.&lt;/p&gt;
+      &lt;div class=&quot;home-badges&quot;&gt;
+        &lt;span class=&quot;home-badge&quot;&gt;11-file package&lt;/span&gt;
+        &lt;span class=&quot;home-badge&quot;&gt;One-click ZIP export&lt;/span&gt;
+        &lt;span class=&quot;home-badge&quot;&gt;QA test script included&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;home-steps&quot;&gt;
+        &lt;div class=&quot;home-step&quot;&gt;&lt;div class=&quot;home-step-num&quot;&gt;1&lt;/div&gt;&lt;div class=&quot;home-step-label&quot;&gt;Describe the app&lt;/div&gt;&lt;div class=&quot;home-step-desc&quot;&gt;Identity, visuals, and function.&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;home-step&quot;&gt;&lt;div class=&quot;home-step-num&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;home-step-label&quot;&gt;Define the data&lt;/div&gt;&lt;div class=&quot;home-step-desc&quot;&gt;Tables, relationships, and auth.&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;home-step&quot;&gt;&lt;div class=&quot;home-step-num&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;home-step-label&quot;&gt;Review the build&lt;/div&gt;&lt;div class=&quot;home-step-desc&quot;&gt;Check every section at a glance.&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;home-step&quot;&gt;&lt;div class=&quot;home-step-num&quot;&gt;4&lt;/div&gt;&lt;div class=&quot;home-step-label&quot;&gt;Generate the package&lt;/div&gt;&lt;div class=&quot;home-step-desc&quot;&gt;GitHub files, Supabase SQL, and deploy steps.&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class=&quot;btn btn-gold&quot; id=&quot;enter-btn&quot; style=&quot;padding:14px 30px; font-size:15px;&quot;&gt;Enter ForgeHQ&lt;/button&gt;
+      &lt;button class=&quot;btn btn-outline&quot; id=&quot;install-btn&quot; style=&quot;padding:14px 30px; font-size:15px;&quot; hidden&gt;Install app&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;`;
+}
+
+function bindHome(){
+  document.getElementById(&quot;enter-btn&quot;).addEventListener(&quot;click&quot;, enterApp);
+}
+
+function renderShell(){
+  return `
+  &lt;div class=&quot;shell&quot;&gt;
+    ${renderSidebar()}
+    &lt;div class=&quot;main&quot;&gt;
+      &lt;div class=&quot;main-inner&quot;&gt;
+        ${renderMainContent()}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  ${showResetModal ? renderResetModal() : &quot;&quot;}`;
+}
+
+function renderStatusChipsSidebar(){
+  return computePackageStatus().map(chip=&gt;`
+    &lt;div class=&quot;status-chip ${chip.state}&quot;&gt;&lt;span class=&quot;chip-dot&quot;&gt;${chipIcon(chip.state)}&lt;/span&gt;${esc(chip.label)}&lt;/div&gt;
+  `).join(&quot;&quot;);
+}
+
+function renderSidebar(){
+  const navItems = SECTIONS.map(sec=&gt;{
+    const status = sectionStatus(sec.id);
+    const isActive = view===&quot;card&quot; &amp;&amp; currentCardId===sec.id;
+    return `
+    &lt;li class=&quot;nav-item${isActive?&quot; active&quot;:&quot;&quot;}&quot; data-nav=&quot;${sec.id}&quot;&gt;
+      &lt;span class=&quot;nav-num&quot;&gt;${sec.num}&lt;/span&gt;
+      &lt;span class=&quot;nav-label&quot;&gt;${esc(sec.title)}&lt;/span&gt;
+      &lt;span class=&quot;status-dot ${status}&quot; title=&quot;${statusLabel(status)}&quot;&gt;&lt;/span&gt;
+    &lt;/li&gt;`;
+  }).join(&quot;&quot;);
+
+  const complete = allComplete();
+  const hasPackage = !!generatedOutput;
+  const reviewActive = view === &quot;review&quot;;
+  const outputActive = view === &quot;output&quot;;
+
+  return `
+  &lt;div class=&quot;sidebar&quot;&gt;
+    &lt;div class=&quot;brand&quot; data-nav=&quot;dashboard&quot;&gt;
+      &lt;div class=&quot;brand-mark&quot;&gt;F&lt;/div&gt;
+      &lt;div class=&quot;brand-name&quot;&gt;ForgeHQ&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;brand-tagline&quot;&gt;Prompt. Forge. Deploy.&lt;/div&gt;
+
+    &lt;div class=&quot;status-chip-grid&quot;&gt;${renderStatusChipsSidebar()}&lt;/div&gt;
+
+    &lt;div class=&quot;nav-group&quot;&gt;
+      &lt;div class=&quot;nav-group-label&quot;&gt;Build&lt;/div&gt;
+      &lt;ul class=&quot;nav-list&quot;&gt;
+        ${navItems}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;nav-group&quot;&gt;
+      &lt;div class=&quot;nav-group-label&quot;&gt;Deploy&lt;/div&gt;
+      &lt;ul class=&quot;nav-list&quot;&gt;
+        &lt;li class=&quot;nav-item ${complete ? &quot;&quot; : &quot;locked&quot;} ${reviewActive?&quot;active&quot;:&quot;&quot;}&quot; data-nav=&quot;review&quot; id=&quot;nav-review&quot;&gt;
+          &lt;span class=&quot;nav-icon&quot;&gt;&amp;#9654;&lt;/span&gt;
+          &lt;span class=&quot;nav-label&quot;&gt;Generate Build Blocks&lt;/span&gt;
+          ${complete ? &quot;&quot; : &#39;&lt;span class=&quot;nav-lock&quot;&gt;&amp;#128274;&lt;/span&gt;&#39;}
+        &lt;/li&gt;
+        &lt;li class=&quot;nav-item ${hasPackage ? &quot;&quot; : &quot;locked&quot;} ${outputActive?&quot;active&quot;:&quot;&quot;}&quot; data-nav=&quot;output&quot; id=&quot;nav-output&quot;&gt;
+          &lt;span class=&quot;nav-icon&quot;&gt;&amp;#128230;&lt;/span&gt;
+          &lt;span class=&quot;nav-label&quot;&gt;Deployment Package&lt;/span&gt;
+          ${hasPackage ? &quot;&quot; : &#39;&lt;span class=&quot;nav-lock&quot;&gt;&amp;#128274;&lt;/span&gt;&#39;}
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;sidebar-footer&quot;&gt;
+      &lt;button class=&quot;install-link&quot; id=&quot;sidebar-install&quot; hidden&gt;Install ForgeHQ as an app&lt;/button&gt;
+      &lt;button class=&quot;reset-link&quot; id=&quot;sidebar-reset&quot;&gt;Reset all data&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;`;
+}
+
+function renderMainContent(){
+  if(view === &quot;dashboard&quot;) return renderDashboard();
+  if(view === &quot;card&quot;) return renderCardForm(currentCardId);
+  if(view === &quot;review&quot;) return renderReview();
+  if(view === &quot;output&quot;) return renderOutput();
+  return renderDashboard();
+}
+
+function renderDashboard(){
+  const done = completedCount();
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  const complete = allComplete();
+
+  const emptyState = done === 0 ? `
+  &lt;div class=&quot;empty-state&quot;&gt;
+    &lt;div class=&quot;empty-state-icon&quot;&gt;&amp;#9998;&lt;/div&gt;
+    &lt;h3&gt;Start with App Identity&lt;/h3&gt;
+    &lt;p&gt;Every package starts with the basics — name, purpose, and who it&#39;s for. Pick a card below to begin.&lt;/p&gt;
+  &lt;/div&gt;` : &quot;&quot;;
+
+  const cards = SECTIONS.map(sec=&gt;{
+    const status = sectionStatus(sec.id);
+    const filledCount = sec.fields.filter(f=&gt;fieldFilled(state[sec.id][f.key])).length;
+    return `
+    &lt;div class=&quot;section-card&quot; data-nav=&quot;${sec.id}&quot;&gt;
+      &lt;div class=&quot;section-card-top&quot;&gt;
+        &lt;div class=&quot;section-card-num ${status}&quot;&gt;${sec.num}&lt;/div&gt;
+        &lt;span class=&quot;badge ${status}&quot;&gt;&lt;span class=&quot;status-dot ${status}&quot;&gt;&lt;/span&gt;${statusLabel(status)}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;section-card-title&quot;&gt;${esc(sec.title)}&lt;/div&gt;
+      &lt;div class=&quot;section-card-sub&quot;&gt;${esc(sec.subtitle)}&lt;/div&gt;
+      &lt;div class=&quot;section-card-fields&quot;&gt;${filledCount}/${sec.fields.length} fields filled&lt;/div&gt;
+    &lt;/div&gt;`;
+  }).join(&quot;&quot;);
+
+  return `
+  &lt;div class=&quot;eyebrow&quot;&gt;Dashboard&lt;/div&gt;
+  &lt;h1 class=&quot;page-title&quot;&gt;Build command center&lt;/h1&gt;
+  &lt;p class=&quot;page-sub&quot;&gt;Work through each card. Progress saves automatically to this browser.&lt;/p&gt;
+
+  &lt;div class=&quot;progress-summary&quot;&gt;
+    &lt;div class=&quot;stat-hero-icon&quot;&gt;&amp;#9635;&lt;/div&gt;
+    &lt;div class=&quot;stat-hero-main&quot;&gt;
+      &lt;div class=&quot;stat-hero-num&quot;&gt;${done}&lt;span class=&quot;stat-hero-num-of&quot;&gt;/${SECTIONS.length}&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat-hero-label&quot;&gt;Cards complete&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;progress-bar-track&quot;&gt;&lt;div class=&quot;progress-bar-fill&quot; style=&quot;width:${pct}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  ${emptyState}
+
+  &lt;div class=&quot;cards-grid&quot;&gt;
+    ${cards}
+  &lt;/div&gt;
+
+  &lt;div class=&quot;generate-cta&quot;&gt;
+    &lt;div class=&quot;generate-cta-text&quot;&gt;
+      &lt;h3&gt;${complete ? &quot;Your build is ready.&quot; : &quot;Complete every card to unlock generation.&quot;}&lt;/h3&gt;
+      &lt;p&gt;${complete ? &quot;Review your spec, then generate your deployment package.&quot; : `${SECTIONS.length - done} card${SECTIONS.length-done===1?&quot;&quot;:&quot;s&quot;} remaining.`}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;btn btn-gold&quot; id=&quot;dashboard-review&quot; ${complete?&quot;&quot;:&quot;disabled&quot;} style=&quot;padding:13px 26px;&quot;&gt;Review the build&lt;/button&gt;
+  &lt;/div&gt;`;
+}
+
+function renderFieldInput(sectionId, field){
+  const value = state[sectionId][field.key] || &quot;&quot;;
+  const hint = field.placeholder &amp;&amp; field.type !== &quot;select&quot; ? `&lt;div class=&quot;field-hint&quot;&gt;${esc(field.placeholder)}&lt;/div&gt;` : &quot;&quot;;
+  let control = &quot;&quot;;
+  if(field.type === &quot;textarea&quot;){
+    control = `&lt;textarea class=&quot;field-textarea&quot; data-section=&quot;${sectionId}&quot; data-field=&quot;${field.key}&quot; placeholder=&quot;${esc(field.placeholder||&quot;&quot;)}&quot;&gt;${esc(value)}&lt;/textarea&gt;`;
+  } else if(field.type === &quot;select&quot;){
+    const opts = field.options.map(o=&gt;`&lt;option value=&quot;${esc(o)}&quot; ${value===o?&quot;selected&quot;:&quot;&quot;}&gt;${esc(o)}&lt;/option&gt;`).join(&quot;&quot;);
+    control = `&lt;select class=&quot;field-select&quot; data-section=&quot;${sectionId}&quot; data-field=&quot;${field.key}&quot;&gt;
+      &lt;option value=&quot;&quot; ${value===&quot;&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Select…&lt;/option&gt;
+      ${opts}
+    &lt;/select&gt;`;
+  } else {
+    const listId = field.suggestions ? `dl-${sectionId}-${field.key}` : &quot;&quot;;
+    const listAttr = listId ? ` list=&quot;${listId}&quot;` : &quot;&quot;;
+    const datalist = listId ? `&lt;datalist id=&quot;${listId}&quot;&gt;${field.suggestions.map(s=&gt;`&lt;option value=&quot;${esc(s)}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;` : &quot;&quot;;
+    control = `&lt;input class=&quot;field-input&quot; type=&quot;text&quot; data-section=&quot;${sectionId}&quot; data-field=&quot;${field.key}&quot; value=&quot;${esc(value)}&quot; placeholder=&quot;${esc(field.placeholder||&quot;&quot;)}&quot;${listAttr}&gt;${datalist}`;
+  }
+  const presets = field.presets ? `&lt;div class=&quot;field-presets&quot;&gt;${field.presets.map(p=&gt;`&lt;button type=&quot;button&quot; class=&quot;preset-chip&quot; data-preset-target=&quot;${sectionId}.${field.key}&quot; data-preset-value=&quot;${esc(p)}&quot;&gt;+ ${esc(p)}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;` : &quot;&quot;;
+  return `
+  &lt;div class=&quot;field-group&quot;&gt;
+    &lt;div class=&quot;field-label&quot;&gt;${esc(field.label)}${field.optional ? &#39;&lt;span class=&quot;field-optional&quot;&gt;Optional&lt;/span&gt;&#39; : &quot;&quot;}&lt;/div&gt;
+    ${control}
+    ${hint}
+    ${presets}
+  &lt;/div&gt;`;
+}
+
+function renderCardForm(sectionId){
+  const sec = SECTIONS.find(s=&gt;s.id===sectionId);
+  if(!sec) return renderDashboard();
+  const fieldsHtml = sec.fields.map(f=&gt;renderFieldInput(sec.id, f)).join(&quot;&quot;);
+  return `
+  &lt;div class=&quot;back-link&quot; data-nav=&quot;dashboard&quot;&gt;&amp;larr; Back to dashboard&lt;/div&gt;
+  &lt;div class=&quot;eyebrow&quot;&gt;Card ${sec.num} of ${SECTIONS.length}&lt;/div&gt;
+  &lt;h1 class=&quot;page-title&quot;&gt;${esc(sec.title)}&lt;/h1&gt;
+  &lt;p class=&quot;page-sub&quot;&gt;${esc(sec.subtitle)}&lt;/p&gt;
+  &lt;div class=&quot;form-card&quot;&gt;
+    ${fieldsHtml}
+    &lt;div class=&quot;form-actions&quot;&gt;
+      &lt;button class=&quot;btn btn-gold&quot; id=&quot;card-save&quot;&gt;Save and return to dashboard&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost&quot; id=&quot;card-cancel&quot;&gt;Cancel&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;`;
+}
+
+function renderStatusPillRow(){
+  return `&lt;div class=&quot;status-chip-row&quot;&gt;${computePackageStatus().map(chip=&gt;`
+    &lt;span class=&quot;status-pill ${chip.state}&quot;&gt;&lt;span class=&quot;chip-dot&quot;&gt;${chipIcon(chip.state)}&lt;/span&gt;${esc(chip.label)}&lt;/span&gt;
+  `).join(&quot;&quot;)}&lt;/div&gt;`;
+}
+
+function renderReview(){
+  const status = computePackageStatus();
+  const qaDone = status.find(c=&gt;c.id===&quot;qa&quot;).state === &quot;done&quot;;
+
+  const sectionsHtml = SECTIONS.map(sec=&gt;{
+    const fieldsHtml = sec.fields.map(f=&gt;{
+      const val = state[sec.id][f.key];
+      return `
+      &lt;div class=&quot;review-field&quot;&gt;
+        &lt;div class=&quot;review-field-label&quot;&gt;${esc(f.label)}&lt;/div&gt;
+        &lt;div class=&quot;review-field-value ${fieldFilled(val)?&quot;&quot;:&quot;empty&quot;}&quot;&gt;${fieldFilled(val)?esc(val):&quot;Not filled&quot;}&lt;/div&gt;
+      &lt;/div&gt;`;
+    }).join(&quot;&quot;);
+    return `
+    &lt;div class=&quot;review-section&quot;&gt;
+      &lt;div class=&quot;review-section-head&quot;&gt;
+        &lt;h3&gt;${sec.num}. ${esc(sec.title)}&lt;/h3&gt;
+        &lt;button class=&quot;btn btn-ghost btn-sm&quot; data-nav=&quot;${sec.id}&quot;&gt;Edit&lt;/button&gt;
+      &lt;/div&gt;
+      ${fieldsHtml}
+    &lt;/div&gt;`;
+  }).join(&quot;&quot;);
+
+  return `
+  &lt;div class=&quot;back-link&quot; data-nav=&quot;dashboard&quot;&gt;&amp;larr; Back to dashboard&lt;/div&gt;
+  &lt;div class=&quot;eyebrow&quot;&gt;Review&lt;/div&gt;
+  &lt;h1 class=&quot;page-title&quot;&gt;Review the build&lt;/h1&gt;
+  &lt;p class=&quot;page-sub&quot;&gt;Confirm everything looks right before generating your deployment package.&lt;/p&gt;
+
+  ${renderStatusPillRow()}
+
+  ${!qaDone ? `
+  &lt;div class=&quot;banner warning&quot;&gt;
+    &lt;div class=&quot;banner-icon&quot;&gt;&amp;#9888;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;banner-title&quot;&gt;QA card not complete&lt;/div&gt;You can still generate a package, but fill in Known risks, Missing requirements, and Things to test first for a sharper QA Test Script.&lt;/div&gt;
+  &lt;/div&gt;` : &quot;&quot;}
+
+  &lt;div class=&quot;review-preview&quot;&gt;
+    &lt;h3&gt;What will be generated&lt;/h3&gt;
+    &lt;ul class=&quot;review-preview-grid&quot;&gt;
+      &lt;li&gt;README.md&lt;/li&gt;&lt;li&gt;index.html&lt;/li&gt;&lt;li&gt;styles.css&lt;/li&gt;&lt;li&gt;app.js&lt;/li&gt;
+      &lt;li&gt;manifest.webmanifest&lt;/li&gt;&lt;li&gt;sw.js&lt;/li&gt;&lt;li&gt;supabase.sql&lt;/li&gt;&lt;li&gt;vercel.json&lt;/li&gt;
+      &lt;li&gt;.env.example&lt;/li&gt;&lt;li&gt;deployment-checklist.md&lt;/li&gt;&lt;li&gt;troubleshooting-prompts.md&lt;/li&gt;
+      &lt;li&gt;GitHub / Vercel / Supabase instructions&lt;/li&gt;&lt;li&gt;QA test script + mobile PWA checklist&lt;/li&gt;
+      &lt;li&gt;Client handoff summary&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+
+  ${sectionsHtml}
+
+  &lt;div class=&quot;generate-cta&quot;&gt;
+    &lt;div class=&quot;generate-cta-text&quot;&gt;
+      &lt;h3&gt;Ready to generate&lt;/h3&gt;
+      &lt;p&gt;This produces your full 11-file deployment package, setup instructions, and QA materials.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;btn btn-gold&quot; id=&quot;review-generate&quot; style=&quot;padding:13px 26px;&quot;&gt;Generate Build Blocks&lt;/button&gt;
+  &lt;/div&gt;`;
+}
+
+const OUTPUT_TABS = [
+  { id:&quot;overview&quot;, label:&quot;Overview&quot; },
+  { id:&quot;files&quot;, label:&quot;Package Files&quot;, count:11 },
+  { id:&quot;deployment&quot;, label:&quot;Deployment&quot; },
+  { id:&quot;supabase&quot;, label:&quot;Supabase&quot; },
+  { id:&quot;qa&quot;, label:&quot;QA &amp; Troubleshooting&quot; }
+];
+
+function renderFileCard(file){
+  const isDocOrConfig = /\.(md|json|example)$/.test(file.name) || file.name === &quot;.env.example&quot;;
+  const accent = isDocOrConfig ? &quot;accent-gold&quot; : &quot;accent-green&quot;;
+  return `
+  &lt;div class=&quot;file-card ${accent}&quot;&gt;
+    &lt;div class=&quot;file-card-head&quot;&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;file-card-name-row&quot;&gt;
+          &lt;span class=&quot;file-card-name&quot;&gt;${esc(file.name)}&lt;/span&gt;
+          &lt;span class=&quot;included-badge&quot;&gt;Included&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;file-card-desc&quot;&gt;${esc(file.description)}&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;file-card-actions&quot;&gt;
+        &lt;button class=&quot;copy-btn on-light&quot; data-copy-file=&quot;${esc(file.name)}&quot;&gt;Copy&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;pre&gt;${esc(file.content)}&lt;/pre&gt;
+  &lt;/div&gt;`;
+}
+
+function renderChecklist(items, idPrefix){
+  return `&lt;ul class=&quot;checklist&quot;&gt;${items.map((text,i)=&gt;{
+    const id = `${idPrefix}-${i}`;
+    const checked = !!state.__qaChecks[id];
+    return `
+    &lt;li class=&quot;${checked?&quot;checked&quot;:&quot;&quot;}&quot;&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; data-qa-check=&quot;${id}&quot; ${checked?&quot;checked&quot;:&quot;&quot;}&gt;
+        &lt;span&gt;${mdInline(text)}&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;`;
+  }).join(&quot;&quot;)}&lt;/ul&gt;`;
+}
+
+function qaChecklistProgress(prefix, count){
+  let done = 0;
+  for(let i=0;i&lt;count;i++){ if(state.__qaChecks[`${prefix}-${i}`]) done++; }
+  return `${done}/${count} checked`;
+}
+
+function renderOutput(){
+  if(!generatedOutput) generateOutput();
+  const tabsHtml = OUTPUT_TABS.map(t=&gt;`&lt;button class=&quot;tab-btn ${currentOutputTab===t.id?&quot;active&quot;:&quot;&quot;}&quot; data-tab=&quot;${t.id}&quot;&gt;${esc(t.label)}${t.count?`&lt;span class=&quot;tab-count&quot;&gt;${t.count}&lt;/span&gt;`:&quot;&quot;}&lt;/button&gt;`).join(&quot;&quot;);
+
+  let body = &quot;&quot;;
+
+  if(currentOutputTab === &quot;overview&quot;){
+    body = `
+      &lt;div class=&quot;banner success&quot;&gt;
+        &lt;div class=&quot;banner-icon&quot;&gt;&amp;#10003;&lt;/div&gt;
+        &lt;div&gt;&lt;div class=&quot;banner-title&quot;&gt;Deployment package generated&lt;/div&gt;All 11 files, setup instructions, and QA materials are ready below.&lt;/div&gt;
+      &lt;/div&gt;
+      ${renderStatusPillRow()}
+      &lt;div class=&quot;prose-block&quot;&gt;
+        &lt;h3&gt;Client Handoff Summary&lt;/h3&gt;
+        ${esc(generatedOutput.clientHandoff)}
+      &lt;/div&gt;
+      &lt;div class=&quot;prose-block&quot;&gt;
+        &lt;h3&gt;Full Technical Spec&lt;/h3&gt;
+        ${esc(generatedOutput.spec)}
+      &lt;/div&gt;`;
+  } else if(currentOutputTab === &quot;files&quot;){
+    const cards = generatedOutput.files.map(renderFileCard).join(&quot;&quot;);
+    body = `
+      &lt;div class=&quot;output-toolbar&quot;&gt;
+        &lt;button class=&quot;btn btn-dark btn-sm&quot; id=&quot;copy-all-files&quot;&gt;Copy All Files&lt;/button&gt;
+        &lt;button class=&quot;btn btn-outline btn-sm&quot; id=&quot;download-zip&quot;&gt;Download ZIP Package&lt;/button&gt;
+      &lt;/div&gt;
+      ${cards}`;
+  } else if(currentOutputTab === &quot;deployment&quot;){
+    const github = generatedOutput.githubSteps.map(s=&gt;`&lt;li&gt;${mdInline(s)}&lt;/li&gt;`).join(&quot;&quot;);
+    const vercel = generatedOutput.vercelSteps.map(s=&gt;`&lt;li&gt;${mdInline(s)}&lt;/li&gt;`).join(&quot;&quot;);
+    body = `
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;
+          &lt;h3&gt;GitHub Setup Instructions&lt;/h3&gt;
+          &lt;button class=&quot;copy-btn on-light&quot; id=&quot;copy-github-steps&quot;&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;ol class=&quot;deploy-steps&quot;&gt;${github}&lt;/ol&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;
+          &lt;h3&gt;Vercel Deployment Instructions&lt;/h3&gt;
+          &lt;button class=&quot;copy-btn on-light&quot; id=&quot;copy-vercel-steps&quot;&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;ol class=&quot;deploy-steps&quot;&gt;${vercel}&lt;/ol&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;
+          &lt;h3&gt;Full deployment checklist&lt;/h3&gt;
+          &lt;button class=&quot;copy-btn on-light&quot; id=&quot;copy-deploy-checklist&quot;&gt;Copy deployment-checklist.md&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;subsection-card-note&quot;&gt;Combines GitHub, Vercel, and Supabase steps plus QA reminders into one markdown checklist — also included as its own file in Package Files.&lt;/p&gt;
+      &lt;/div&gt;`;
+  } else if(currentOutputTab === &quot;supabase&quot;){
+    const steps = generatedOutput.supabaseSteps.map(s=&gt;`&lt;li&gt;${mdInline(s)}&lt;/li&gt;`).join(&quot;&quot;);
+    const sqlFile = generatedOutput.files.find(f=&gt;f.name===&quot;supabase.sql&quot;);
+    body = `
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;
+          &lt;h3&gt;Supabase Setup Instructions&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;ol class=&quot;deploy-steps&quot;&gt;${steps}&lt;/ol&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;output-toolbar&quot;&gt;
+        &lt;button class=&quot;btn btn-dark btn-sm&quot; id=&quot;copy-all-sql&quot;&gt;Copy All Supabase SQL&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;code-block&quot;&gt;
+        &lt;div class=&quot;code-block-head&quot;&gt;
+          &lt;span class=&quot;code-block-title&quot;&gt;supabase.sql&lt;/span&gt;
+          &lt;button class=&quot;copy-btn&quot; id=&quot;copy-sql-single&quot;&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;pre&gt;${esc(sqlFile ? sqlFile.content : &quot;&quot;)}&lt;/pre&gt;
+      &lt;/div&gt;`;
+  } else if(currentOutputTab === &quot;qa&quot;){
+    const qs = generatedOutput.qaScript;
+    body = `
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;&lt;h3&gt;QA Test Script&lt;/h3&gt;&lt;/div&gt;
+        &lt;div class=&quot;subsection-card-note&quot;&gt;Check items off as you test — progress is saved in this browser.&lt;/div&gt;
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Desktop test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;desktop&quot;, qs.desktop.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.desktop, &quot;desktop&quot;)}
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Mobile test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;mobile&quot;, qs.mobile.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.mobile, &quot;mobile&quot;)}
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Navigation test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;navigation&quot;, qs.navigation.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.navigation, &quot;navigation&quot;)}
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Button test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;buttons&quot;, qs.buttons.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.buttons, &quot;buttons&quot;)}
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Supabase connection test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;supabase&quot;, qs.supabase.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.supabase, &quot;supabase&quot;)}
+
+        &lt;div class=&quot;qa-subhead&quot;&gt;Offline / PWA test &amp;middot; &lt;span class=&quot;qa-progress&quot;&gt;${qaChecklistProgress(&quot;offlinePwa&quot;, qs.offlinePwa.length)}&lt;/span&gt;&lt;/div&gt;
+        ${renderChecklist(qs.offlinePwa, &quot;offlinePwa&quot;)}
+      &lt;/div&gt;
+
+      &lt;div class=&quot;subsection-card&quot;&gt;
+        &lt;div class=&quot;subsection-card-head&quot;&gt;&lt;h3&gt;Mobile PWA Install Test&lt;/h3&gt;&lt;/div&gt;
+        ${renderChecklist(generatedOutput.pwaChecklist, &quot;pwa&quot;)}
+      &lt;/div&gt;
+
+      &lt;div class=&quot;output-toolbar&quot;&gt;
+        &lt;button class=&quot;btn btn-dark btn-sm&quot; id=&quot;copy-troubleshoot-both&quot;&gt;Copy Troubleshooting Prompts&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;code-block&quot;&gt;
+        &lt;div class=&quot;code-block-head&quot;&gt;
+          &lt;span class=&quot;code-block-title&quot;&gt;A — Anvil / ChatGPT Prompt&lt;/span&gt;
+          &lt;button class=&quot;copy-btn&quot; id=&quot;copy-anvil&quot;&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;pre&gt;${esc(generatedOutput.anvilPrompt)}&lt;/pre&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;code-block&quot;&gt;
+        &lt;div class=&quot;code-block-head&quot;&gt;
+          &lt;span class=&quot;code-block-title&quot;&gt;B — Bellows / Claude Prompt&lt;/span&gt;
+          &lt;button class=&quot;copy-btn&quot; id=&quot;copy-bellows&quot;&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;pre&gt;${esc(generatedOutput.bellowsPrompt)}&lt;/pre&gt;
+      &lt;/div&gt;`;
+  }
+
+  return `
+  &lt;div class=&quot;back-link&quot; data-nav=&quot;review&quot;&gt;&amp;larr; Back to review&lt;/div&gt;
+  &lt;div class=&quot;eyebrow&quot;&gt;Deployment Package&lt;/div&gt;
+  &lt;h1 class=&quot;page-title&quot;&gt;Generated build blocks&lt;/h1&gt;
+  &lt;p class=&quot;page-sub&quot;&gt;Copy each section into GitHub, Vercel, or Supabase — or download the whole package as a ZIP.&lt;/p&gt;
+  &lt;div class=&quot;tabs&quot;&gt;${tabsHtml}&lt;/div&gt;
+  ${body}`;
+}
+
+function renderResetModal(){
+  return `
+  &lt;div class=&quot;modal-overlay&quot; id=&quot;reset-overlay&quot;&gt;
+    &lt;div class=&quot;modal&quot;&gt;
+      &lt;h3&gt;Reset all data?&lt;/h3&gt;
+      &lt;p&gt;This clears every card and any generated output from this browser. This can&#39;t be undone.&lt;/p&gt;
+      &lt;div class=&quot;modal-actions&quot;&gt;
+        &lt;button class=&quot;btn btn-ghost&quot; id=&quot;reset-cancel&quot;&gt;Cancel&lt;/button&gt;
+        &lt;button class=&quot;btn btn-dark&quot; id=&quot;reset-confirm&quot; style=&quot;background:#a24b3f;&quot;&gt;Reset everything&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;`;
+}
+
+/* ============================================================
+   EVENT BINDING
+============================================================ */
+
+function bindShell(){
+  document.querySelectorAll(&quot;[data-nav]&quot;).forEach(el=&gt;{
+    // These are styled containers, not buttons, so give them keyboard and screen-reader access.
+    if(!/^(A|BUTTON)$/.test(el.tagName)){
+      el.tabIndex = 0;
+      el.setAttribute(&quot;role&quot;, &quot;button&quot;);
+      el.addEventListener(&quot;keydown&quot;, (event)=&gt;{
+        if(event.key === &quot;Enter&quot; || event.key === &quot; &quot;){ event.preventDefault(); el.click(); }
+      });
+    }
+    if(el.classList.contains(&quot;locked&quot;)) el.setAttribute(&quot;aria-disabled&quot;, &quot;true&quot;);
+    if(el.classList.contains(&quot;active&quot;)) el.setAttribute(&quot;aria-current&quot;, &quot;page&quot;);
+    el.addEventListener(&quot;click&quot;, ()=&gt;{
+      const target = el.getAttribute(&quot;data-nav&quot;);
+      if(el.classList.contains(&quot;locked&quot;)){
+        if(target === &quot;review&quot;) showToast(&quot;Complete all 7 cards first&quot;, &quot;error&quot;);
+        if(target === &quot;output&quot;) showToast(&quot;Generate your package from the review screen first&quot;, &quot;error&quot;);
+        return;
+      }
+      if(SECTIONS.some(s=&gt;s.id===target)){
+        goTo(&quot;card&quot;, target);
+      } else {
+        goTo(target);
+      }
+    });
+  });
+
+  const resetBtn = document.getElementById(&quot;sidebar-reset&quot;);
+  if(resetBtn) resetBtn.addEventListener(&quot;click&quot;, ()=&gt;{
+    showResetModal = true;
+    render();
+  });
+
+  if(view === &quot;dashboard&quot;){
+    const reviewBtn = document.getElementById(&quot;dashboard-review&quot;);
+    if(reviewBtn) reviewBtn.addEventListener(&quot;click&quot;, ()=&gt;{
+      if(!reviewBtn.disabled) goTo(&quot;review&quot;);
+    });
+  }
+
+  if(view === &quot;card&quot;){
+    bindCardForm();
+  }
+
+  if(view === &quot;review&quot;){
+    const genBtn2 = document.getElementById(&quot;review-generate&quot;);
+    if(genBtn2) genBtn2.addEventListener(&quot;click&quot;, ()=&gt;{
+      generateOutput();
+      currentOutputTab = &quot;overview&quot;;
+      goTo(&quot;output&quot;);
+    });
+  }
+
+  if(view === &quot;output&quot;){
+    bindOutput();
+  }
+
+  if(showResetModal){
+    const overlay = document.getElementById(&quot;reset-overlay&quot;);
+    const cancel = document.getElementById(&quot;reset-cancel&quot;);
+    const confirm = document.getElementById(&quot;reset-confirm&quot;);
+    if(overlay) overlay.addEventListener(&quot;click&quot;, (e)=&gt;{ if(e.target===overlay){ showResetModal=false; render(); } });
+    if(cancel) cancel.addEventListener(&quot;click&quot;, ()=&gt;{ showResetModal=false; render(); });
+    if(confirm) confirm.addEventListener(&quot;click&quot;, resetState);
+  }
+}
+
+function bindCardForm(){
+  document.querySelectorAll(&quot;[data-section][data-field]&quot;).forEach(el=&gt;{
+    el.addEventListener(&quot;input&quot;, ()=&gt;{
+      const s = el.getAttribute(&quot;data-section&quot;);
+      const f = el.getAttribute(&quot;data-field&quot;);
+      state[s][f] = el.value;
+      saveState();
+      updateSidebarStatusOnly();
+    });
+    el.addEventListener(&quot;change&quot;, ()=&gt;{
+      const s = el.getAttribute(&quot;data-section&quot;);
+      const f = el.getAttribute(&quot;data-field&quot;);
+      state[s][f] = el.value;
+      saveState();
+    });
+  });
+
+  document.querySelectorAll(&quot;[data-preset-value]&quot;).forEach(btn=&gt;{
+    btn.addEventListener(&quot;click&quot;, ()=&gt;{
+      const [sectionId, fieldKey] = btn.getAttribute(&quot;data-preset-target&quot;).split(&quot;.&quot;);
+      const target = document.querySelector(`[data-section=&quot;${sectionId}&quot;][data-field=&quot;${fieldKey}&quot;]`);
+      if(!target) return;
+      const preset = btn.getAttribute(&quot;data-preset-value&quot;);
+      const lines = target.value.split(&quot;\n&quot;).map(s=&gt;s.trim()).filter(Boolean);
+      if(!lines.includes(preset)){
+        target.value = lines.concat(preset).join(&quot;\n&quot;);
+        target.dispatchEvent(new Event(&quot;input&quot;, {bubbles:true}));
+      }
+    });
+  });
+
+  const saveBtn = document.getElementById(&quot;card-save&quot;);
+  if(saveBtn) saveBtn.addEventListener(&quot;click&quot;, ()=&gt;{
+    saveState();
+    goTo(&quot;dashboard&quot;);
+  });
+  const cancelBtn = document.getElementById(&quot;card-cancel&quot;);
+  if(cancelBtn) cancelBtn.addEventListener(&quot;click&quot;, ()=&gt;{
+    goTo(&quot;dashboard&quot;);
+  });
+}
+
+function updateSidebarStatusOnly(){
+  document.querySelectorAll(&quot;.nav-item[data-nav]&quot;).forEach(item=&gt;{
+    const id = item.getAttribute(&quot;data-nav&quot;);
+    if(!SECTIONS.some(s=&gt;s.id===id)) return;
+    const status = sectionStatus(id);
+    const dot = item.querySelector(&quot;.status-dot&quot;);
+    if(dot){
+      dot.className = &quot;status-dot &quot; + status;
+      dot.title = statusLabel(status);
+    }
+  });
+  const complete = allComplete();
+  const navReview = document.getElementById(&quot;nav-review&quot;);
+  if(navReview) navReview.classList.toggle(&quot;locked&quot;, !complete);
+  document.querySelectorAll(&quot;.status-chip-grid&quot;).forEach(grid=&gt;{
+    grid.innerHTML = renderStatusChipsSidebar();
+  });
+}
+
+function bindOutput(){
+  document.querySelectorAll(&quot;.tab-btn&quot;).forEach(btn=&gt;{
+    btn.addEventListener(&quot;click&quot;, ()=&gt;{
+      currentOutputTab = btn.getAttribute(&quot;data-tab&quot;);
+      render();
+    });
+  });
+
+  document.querySelectorAll(&quot;[data-copy-file]&quot;).forEach(btn=&gt;{
+    btn.addEventListener(&quot;click&quot;, ()=&gt;{
+      const name = btn.getAttribute(&quot;data-copy-file&quot;);
+      const file = generatedOutput.files.find(f=&gt;f.name===name);
+      if(file) copyToClipboard(file.content, btn);
+    });
+  });
+
+  const copyAllFiles = document.getElementById(&quot;copy-all-files&quot;);
+  if(copyAllFiles) copyAllFiles.addEventListener(&quot;click&quot;, ()=&gt;{
+    const combined = generatedOutput.files.map(f=&gt;`===== ${f.name} =====\n\n${f.content}`).join(&quot;\n\n&quot;);
+    copyToClipboard(combined, copyAllFiles);
+  });
+
+  const downloadZip = document.getElementById(&quot;download-zip&quot;);
+  if(downloadZip) downloadZip.addEventListener(&quot;click&quot;, downloadZipPackage);
+
+  const copyGithubSteps = document.getElementById(&quot;copy-github-steps&quot;);
+  if(copyGithubSteps) copyGithubSteps.addEventListener(&quot;click&quot;, ()=&gt;{
+    copyToClipboard(generatedOutput.githubSteps.map((s,i)=&gt;`${i+1}. ${s.replace(/\*\*/g,&quot;&quot;)}`).join(&quot;\n&quot;), copyGithubSteps);
+  });
+
+  const copyVercelSteps = document.getElementById(&quot;copy-vercel-steps&quot;);
+  if(copyVercelSteps) copyVercelSteps.addEventListener(&quot;click&quot;, ()=&gt;{
+    copyToClipboard(generatedOutput.vercelSteps.map((s,i)=&gt;`${i+1}. ${s.replace(/\*\*/g,&quot;&quot;)}`).join(&quot;\n&quot;), copyVercelSteps);
+  });
+
+  const copyDeployChecklist = document.getElementById(&quot;copy-deploy-checklist&quot;);
+  if(copyDeployChecklist) copyDeployChecklist.addEventListener(&quot;click&quot;, ()=&gt;{
+    const file = generatedOutput.files.find(f=&gt;f.name===&quot;deployment-checklist.md&quot;);
+    if(file) copyToClipboard(file.content, copyDeployChecklist);
+  });
+
+  const copyAllSql = document.getElementById(&quot;copy-all-sql&quot;);
+  if(copyAllSql) copyAllSql.addEventListener(&quot;click&quot;, ()=&gt;{
+    const file = generatedOutput.files.find(f=&gt;f.name===&quot;supabase.sql&quot;);
+    if(file) copyToClipboard(file.content, copyAllSql);
+  });
+
+  const copySqlSingle = document.getElementById(&quot;copy-sql-single&quot;);
+  if(copySqlSingle) copySqlSingle.addEventListener(&quot;click&quot;, ()=&gt;{
+    const file = generatedOutput.files.find(f=&gt;f.name===&quot;supabase.sql&quot;);
+    if(file) copyToClipboard(file.content, copySqlSingle);
+  });
+
+  const copyAnvil = document.getElementById(&quot;copy-anvil&quot;);
+  if(copyAnvil) copyAnvil.addEventListener(&quot;click&quot;, ()=&gt;copyToClipboard(generatedOutput.anvilPrompt, copyAnvil));
+
+  const copyBellows = document.getElementById(&quot;copy-bellows&quot;);
+  if(copyBellows) copyBellows.addEventListener(&quot;click&quot;, ()=&gt;copyToClipboard(generatedOutput.bellowsPrompt, copyBellows));
+
+  const copyBoth = document.getElementById(&quot;copy-troubleshoot-both&quot;);
+  if(copyBoth) copyBoth.addEventListener(&quot;click&quot;, ()=&gt;{
+    const combined = `A — Anvil / ChatGPT Prompt\n\n${generatedOutput.anvilPrompt}\n\n---\n\nB — Bellows / Claude Prompt\n\n${generatedOutput.bellowsPrompt}`;
+    copyToClipboard(combined, copyBoth);
+  });
+
+  document.querySelectorAll(&quot;[data-qa-check]&quot;).forEach(cb=&gt;{
+    cb.addEventListener(&quot;change&quot;, ()=&gt;{
+      const id = cb.getAttribute(&quot;data-qa-check&quot;);
+      state.__qaChecks[id] = cb.checked;
+      saveState();
+      const li = cb.closest(&quot;li&quot;);
+      if(li) li.classList.toggle(&quot;checked&quot;, cb.checked);
+      const heading = cb.closest(&quot;.subsection-card&quot;)?.querySelectorAll(&quot;.qa-progress&quot;);
+      if(heading){
+        // Recompute all progress counters in this card without a full re-render
+        render();
+      }
+    });
+  });
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+
+render();
+
+})();
+&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%">
+							<div>No links have been found while there are scripts, which is an indication that this is a modern web application.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instances</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solution</td>
+					<td width="80%">
+							<div>This is an informational alert and so no changes are required.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Reference</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10109/">10109</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+	
+
+	
+		
+			<h3>Sequence Details</h3>
+			<sup>With the associated active scan results.</sup>
+
+			
+
+			<div class="spacer-lg"></div>
+
+		
+	
+
+</body>
+</html>
+

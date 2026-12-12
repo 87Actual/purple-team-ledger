@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a26c84-e34f-722a-bbfa-0e20a752cd4b",
+  "CreatedAt": "2026-12-12T23:09:37.999145566Z",
+  "ArtifactName": "/home/user/engagements/2026-12-12_forgehq/target",
+  "ArtifactType": "filesystem"
+}

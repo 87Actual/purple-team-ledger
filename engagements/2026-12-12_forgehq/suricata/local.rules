@@ -1,0 +1,10 @@
+# Custom detections for the ForgeHQ engagement (2026-12-12).
+# Emerging Threats Open could not be downloaded in this environment, so these cover
+# the scanner behaviour this run exercises. Each one answers: did blue see it?
+alert http any any -> any any (msg:"FHQ scanner user-agent: Nuclei"; flow:to_server,established; http.user_agent; content:"Nuclei"; nocase; classtype:attempted-recon; sid:9100001; rev:1;)
+alert http any any -> any any (msg:"FHQ scanner user-agent: ZAP"; flow:to_server,established; http.user_agent; content:"ZAP"; classtype:attempted-recon; sid:9100002; rev:1;)
+alert http any any -> any any (msg:"FHQ probe for exposed .git directory"; flow:to_server,established; http.uri; content:"/.git"; classtype:attempted-recon; sid:9100003; rev:1;)
+alert http any any -> any any (msg:"FHQ probe for .env secrets file"; flow:to_server,established; http.uri; content:"/.env"; classtype:attempted-recon; sid:9100004; rev:1;)
+alert http any any -> any any (msg:"FHQ path traversal attempt"; flow:to_server,established; http.uri.raw; content:"../"; classtype:web-application-attack; sid:9100005; rev:1;)
+alert http any any -> any any (msg:"FHQ script injection in request"; flow:to_server,established; http.uri; content:"<script"; nocase; classtype:web-application-attack; sid:9100006; rev:1;)
+alert http any any -> any any (msg:"FHQ server error returned"; flow:to_client,established; http.stat_code; content:"500"; classtype:web-application-activity; sid:9100007; rev:1;)
