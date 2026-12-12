@@ -1,0 +1,61 @@
+# Engagement: ForgeHQ re-test, 2026-12-12
+
+- **Target repository:** [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ), branch `fix/security-hardening`
+- **Target commit:** `436b2ad` (`436b2addc8a845c81f70ac555e65d85e5643407f`), committed 2026-12-12T23:46:18Z.
+  The working tree tested was identical; the next commit (`3b3c031`) changed only `README.md`.
+- **Live URL:** https://lab.symbrook.io/ForgeHQ/ (fixes not yet deployed; this re-test ran before merge)
+- **Engagement window (UTC):** 2026-12-12T23:41:12Z → see `ended_utc` in [`engagement.yaml`](engagement.yaml)
+- **Re-tests:** [`2026-12-12_forgehq`](../2026-12-12_forgehq/summary.md)
+- **Method:** every finding re-attacked with the exact attack that found it, plus regression checks. The
+  harness in `manual/` is the original one, extended with an opt-in case (`attack.js optin`), Supabase's
+  `storage.foldername` helper (`supabase-mimic.sql`) and the retirement-worker test (`retire-test.js`).
+
+## Containment and baseline
+
+- The baseline is the original engagement against `2611196`. Every result below is compared to it.
+- Containment improved: installed copies can now be retired with `ops/retire-sw.js` (finding 12).
+
+## Results
+
+| # | Finding (original) | Fix | Re-test (same attack) | Result |
+|---|---|---|---|---|
+| 1 | "Never allow public read" granted public read | Explicit No/Yes choice, default No; notes become comments only | Same notes, same database checks: logged-out read of `trips` returned **0 rows** (was 2). Opt-in case (`publicRead: Yes`) still returns rows, so the feature works | **Fixed** |
+| 2 | "Private" bucket readable by anyone | Owner-only policies for `authenticated`, scoped to `<user id>/` | Logged-out listing: **0 files** (was 1). Alice sees only her file, is denied planting a file in Bob's folder, and can upload to her own | **Fixed** |
+| 3 | SQL injection via column type | Allow-listed types; unknown types become `text` with a note | Same hostile type: script ran with `ON_ERROR_STOP` and no errors; **no injected table**; column emitted as `text` | **Fixed** |
+| 4 | SQL injection via RLS notes | Notes written as comments line by line | Same hostile note: injected `create table` appears only as `-- create table …`; **no injected table** | **Fixed** |
+| 5 | Code injection into the generated app | `JSON.stringify` for strings; comment text single-line | Same hostile button, clicked: **injected code did not run**; the name was logged as text | **Fixed** |
+| 6 | Error page replaced the offline copy | Cache only `response.ok` | Same 404 sequence: **app still opens offline** (was "404: site unavailable") | **Fixed** |
+| 7 | No Content-Security-Policy | Strict CSP in the page (`script-src 'self'`, `default-src 'none'`); scripts moved to `forgehq.js` | Injected an inline script and an inline event handler: **both blocked** on the fix, **both ran** on the live (old) site | **Fixed** |
+| 8 | Frameable by other sites | Refuses to run when framed; offers a top-level link | Framed by a page on another origin: shows only "Open ForgeHQ directly"; **app not usable inside the frame** | **Fixed** |
+| 9 | Shared origin on `lab.symbrook.io` | Not fixable in code | n/a | **Open**: needs a dedicated subdomain (DNS change) |
+| 10 | `innerHTML` rendering | Covered by #7: injected markup can no longer run script | See #7 | **Mitigated** |
+| 11 | Missing platform headers | `Referrer-Policy` set in the page; the rest are controlled by GitHub Pages | n/a | **Partly fixed** (platform limit) |
+| 12 | No kill switch for installed copies | `ops/retire-sw.js` and a documented takedown procedure | Installed, published the retirement worker, one online visit: **workers 1 → 0, caches 1 → 0**; after takedown the installed copy no longer opens offline | **Fixed** |
+
+## Regression checks (all passed)
+
+- Chrome installability: no errors. Offline reload keeps the app, fonts and typed answers.
+- No requests to any outside host. Zero CSP violations during normal use.
+- Full flow: all 7 cards, generate, ZIP with 11 files, generated JavaScript parses.
+- Script injection through every field across 15 screens: nothing executed.
+- Accessibility: no sideways scroll at 390 and 1280px, no text under 13px except decorative glyphs; keyboard
+  reaches all 10 navigation items in order. Install button appears, opens the prompt and hides afterwards.
+- Opening `index.html` directly from disk still works under the new policy.
+
+## Detection coverage
+
+- Re-test scope was prevention: findings 1–6 were never network-visible, so closing them meant fixing the
+  generator, not adding signatures.
+- Still open from the original run: behavior-based scanner detection (user-agent rules were evaded). Carried
+  forward to the next engagement with a network-facing target.
+
+## Gaps closed since last run
+
+- Closed: 1, 2, 3, 4, 5, 6, 7, 8, 12. Mitigated: 10. Partly fixed: 11.
+- Carried forward: 9 (shared origin) and the detection gap (scanner identity by user-agent).
+
+## Next
+
+1. Merge `fix/security-hardening`, then re-run the live checks (installability, offline, privacy, CSP) against
+   https://lab.symbrook.io/ForgeHQ/ and set both engagements to `closed`.
+2. Add the engagement report to the ForgeHQ repository and make this ledger public.

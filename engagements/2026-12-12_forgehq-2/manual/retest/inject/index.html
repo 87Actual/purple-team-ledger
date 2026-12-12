@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TrailMate</title>
+  <meta name="description" content="Hiking log">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2b4732">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="brand">TrailMate</div>
+      <nav class="nav">
+      <button class="nav-link active" data-section="home">Home</button>
+      <button class="nav-link" data-section="trips">Trips</button>
+      </nav>
+    </header>
+
+    <main class="content">
+
+    <section id="home" class="view active">
+      <h2>Home</h2>
+      <p class="muted">Build out the "Home" section here.</p>
+    </section>
+
+    <section id="trips" class="view">
+      <h2>Trips</h2>
+      <p class="muted">Build out the "Trips" section here.</p>
+    </section>
+    </main>
+
+    <div class="actions-bar">
+      <button class="btn btn-primary" data-action="new_trip">New Trip</button>
+      <button class="btn btn-primary" data-action="save_window_pwned_generated_app_runs_injected_js">Save&quot;); window.__pwned = &quot;generated app runs injected JS&quot;; (&quot;</button>
+    </div>
+  </div>
+
+  <!-- If your Data Model requires authentication, add the Supabase client library here -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>
