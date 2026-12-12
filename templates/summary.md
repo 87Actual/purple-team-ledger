@@ -1,8 +1,17 @@
 # Engagement: <target> — YYYY-MM-DD
 
-- Target build / commit:
+- Target repository: OWNER/REPO (exactly as on GitHub)
+- Target commit: <short SHA> (<full 40-character SHA>), committed YYYY-MM-DDTHH:MM:SSZ
+- Live URL:
+- Engagement window (UTC): YYYY-MM-DDTHH:MM:SSZ → YYYY-MM-DDTHH:MM:SSZ
+- Metadata: engagement.yaml
 - Scope (network the agent could reach):
 - Tools run:
+
+## Containment and baseline
+
+- How the target can be taken offline (checked before attacking):
+- Baseline: the shipped build was tested before any change.
 
 ## Findings
 

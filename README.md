@@ -2,59 +2,91 @@
 
 **I attack my own builds, record whether my defenses saw it, and keep the dated proof.**
 
-Every project I ship gets tested the way an attacker would approach it, with a defender watching. Each
-engagement in this repo answers one question per finding: *was it exploited, and did blue see it?* A finding
-that was exploited with no defensive signal is a gap, and closing those gaps, run over run, is the point.
+Every project I ship is tested the way an attacker would approach it, with a defender watching. For each
+finding, every engagement in this ledger answers two questions: *was it exploited, and did blue see it?*
+A finding exploited with no defensive signal is a gap. Closing those gaps, run after run, is the point.
 
 ## Engagements
 
-| Date | Target | Findings | Highest | Blue detected | Status |
-|---|---|---|---|---|---|
-| 2026-12-12 | [ForgeHQ](https://github.com/87Actual/ForgeHQ) | 11 (2 High · 3 Medium · 4 Low · 2 Info) | High | 0 of 6 exploited · 1,079 attack-payload alerts · scanner identity evaded | **Open:** fixes in progress, re-test to follow · [report](engagements/2026-12-12_forgehq/summary.md) |
+| Started (UTC) | Target repository @ commit | Findings | Blue detected | Status |
+|---|---|---|---|---|
+| 2026-12-12T22:52:46Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `2611196` | 12: **2 High** · 3 Medium · 5 Low · 2 Info | 0 of 6 exploited findings · 1,079 attack-payload alerts · scanner identity evaded | **Open**: fixes and re-test in progress · [report](engagements/2026-12-12_forgehq/summary.md) |
 
-## How every engagement runs
+## How I work
 
-The full process is in [`RUNBOOK.md`](RUNBOOK.md). In short:
+**1. Containment before attack.** Before testing anything live, I confirm I can take it offline. For ForgeHQ
+that meant three verified options: unpublish the site, roll back to a frozen archive branch, or make the
+repository private. Then I tested whether a takedown actually reaches users. It doesn't fully: installed
+offline copies keep a worker running on users' devices. That became a finding (#12), and the fix is a
+kill-switch worker kept ready before it's needed.
+
+**2. Baseline before modification.** The shipped build gets tested before I change a line. Fixes come
+after, and each one is re-tested with the exact attack that found it, so the record shows found → fixed →
+proven rather than "I think it's fixed."
+
+**3. Scope discipline.** I attack a local copy proven byte-for-byte identical to production (SHA-256 of the app's
+core files compared against the live site), never the hosting provider's shared infrastructure. Production is
+touched only by read-only requests.
+
+**4. Every layer, because each one misses things.** Secrets across all git history, static analysis,
+dependency scanning, known-issue templates, a DAST baseline, then targeted manual attacks. On ForgeHQ the
+static scanner flagged three safe lines and **missed all five real bugs**, which only appeared once
+generated code was actually executed.
+
+**5. Test the logic, not just the syntax.** ForgeHQ's worst flaw wasn't an injection. A user who wrote
+*"Never allow public read access"* got a database policy that **granted** public read, because the generator
+matched the keywords and ignored the "never." I proved it by running the generated policy and reading
+private rows as a logged-out user.
+
+**6. Detection before prevention.** Suricata runs watch-only first to prove what blue *sees*. On ForgeHQ it
+caught the attack payloads (path traversal, secret-file probes, script injection), and it also showed that
+identifying scanners by user-agent is useless: both scanners posed as ordinary browsers. The report
+recommends behavior-based detection instead.
+
+**7. Reproducible and accountable.** Every engagement names the repository and full commit it tested and is
+timestamped in UTC. Its attack harness is committed so any result can be re-run, and CI rejects an
+engagement that's missing any of this ([`scripts/validate_engagements.py`](scripts/validate_engagements.py)).
+
+**8. Fix, then publish.** Findings in live software stay private until fixed and re-tested. This ledger was
+private while ForgeHQ's High findings were open.
+
+**9. Evidence hygiene.** Raw traffic captures and IDS logs stay local, because they can contain real
+secrets; `.gitignore` and CI both enforce that. The ledger is secret-scanned before every push.
+
+**10. Honest limits.** Every report lists what wasn't run and why, and records what held up as carefully as
+what broke.
+
+## The method
+
+The full process is in [`RUNBOOK.md`](RUNBOOK.md). It follows the planning → execution → post-execution (reporting)
+phases of NIST SP 800-115, the federal guide to technical security testing.
 
 ```
-Layer 1  REPO      read the source         secrets in all history · code flaws · vulnerable dependencies
-Layer 2  IMAGE     scan the built artifact OS packages · base image · bill of materials
-Layer 3  RUNTIME   attack the running app  known-issue templates · DAST baseline · targeted manual attacks
-         ── watched throughout: mitmproxy records every request, Suricata raises alerts (IDS mode) ──
+Layer 1  REPO      read the source          secrets in all history · code flaws · vulnerable dependencies
+Layer 2  IMAGE     scan the built artifact  OS packages · base image · bill of materials
+Layer 3  RUNTIME   attack the running app   known-issue templates · DAST baseline · targeted manual attacks
+         ── watched throughout: mitmproxy records every request · Suricata raises alerts in IDS mode ──
 ```
 
-Static tools read code and never run it; runtime tools attack a running app and never read the code. Neither
-replaces the other. The first engagement shows why: the code scanner flagged three safe lines and missed all
-five real bugs, which only showed up when generated code was actually executed.
-
-## What each engagement folder holds
+## Repository layout
 
 ```
-engagements/YYYY-MM-DD_<target>/
-  summary.md        the report: one row per finding, with its blue signal and the action
-  scans/            Layer 1 and 3 tool output (gitleaks, Trivy, Semgrep, Nuclei, ZAP), plus a timeline
-  manual/           the attack harness and its inputs and outputs, so every result can be re-run
-  suricata/         the custom detection rules used
+CLAUDE.md                     rules for every engagement: naming, UTC timestamps, scope, evidence, disclosure
+RUNBOOK.md                    the method
+templates/                    engagement.yaml and summary.md, copied for each new engagement
+scripts/                      the validator CI runs on every push
+engagements/YYYY-MM-DD_<repo>/
+  engagement.yaml             target repository and commit, UTC start and end, status
+  summary.md                  the report: one row per finding, its blue signal and the action
+  scans/                      tool output (gitleaks, Trivy, Semgrep, Nuclei, ZAP) and a timeline
+  manual/                     the attack harness, its inputs and outputs, so every result can be re-run
+  suricata/                   the custom detection rules used
 ```
-
-Raw traffic captures and full IDS logs stay off GitHub (they're large and can contain real secrets). The
-summary cites them by path.
-
-## Ground rules
-
-- **Own targets only.** Attacks run against a local copy proven byte-for-byte identical to production, never
-  against hosting providers' infrastructure.
-- **Detection before prevention.** Suricata runs watch-only first, to prove what blue *sees* before claiming
-  anything is blocked.
-- **Fix, then publish.** Findings in live software are disclosed after the fix ships, with the re-test that
-  proves it.
-- **Negative results count.** What held up is recorded as carefully as what broke.
-- **Honest limits.** Every report lists the tools that weren't run and why.
 
 ## Tools
 
 gitleaks · Trivy · Semgrep · Nuclei · OWASP ZAP · mitmproxy · Suricata · Playwright · PostgreSQL. All free,
 all run locally.
 
-AI-assisted: engagements are planned and run with an AI coding assistant under my direction. Scope, decisions
-and sign-off are mine.
+Engagements are planned and run with an AI coding assistant under my direction. Scope, judgment calls and
+sign-off are mine, and the rules it works under are in [`CLAUDE.md`](CLAUDE.md).

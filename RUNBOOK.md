@@ -129,10 +129,13 @@ in IDS (watch-only) mode — prove detection before you try to prove blocking.
 
 ## The engagement folder (the habit)
 
-One per run, same layout every time:
+One per run, same layout every time. Every engagement names the repository it tested (`owner/name` plus the
+full commit SHA) and is timestamped in UTC (`date -u +%Y-%m-%dT%H:%M:%SZ`). The rules are in `CLAUDE.md`,
+the fields in `templates/engagement.yaml`, and `scripts/validate_engagements.py` enforces them in CI.
 
 ```
-engagements/YYYY-MM-DD_<target>/
+engagements/YYYY-MM-DD_<repo-name-in-lowercase>/
+  engagement.yaml        target repo, commit, UTC start and end, status
   flows/                 mitmproxy capture
   suricata/eve.json      IDS alerts
   app.log                target's own logs

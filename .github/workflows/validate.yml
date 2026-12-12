@@ -1,0 +1,27 @@
+name: Validate engagements
+
+# Every engagement must be timestamped (UTC) and name the repository it tested.
+# Also fails if raw evidence (traffic captures, IDS logs) is ever committed.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: Timestamps and target repository
+        run: python3 scripts/validate_engagements.py
+      - name: No raw evidence committed
+        run: |
+          if git ls-files | grep -E '(^|/)flows/|eve\.json$|fast\.log$|\.pcap(ng)?$'; then
+            echo "Raw captures or IDS logs are tracked. Keep them local (see RUNBOOK.md)."; exit 1
+          fi

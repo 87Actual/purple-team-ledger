@@ -1,0 +1,20 @@
+# Engagement metadata. Required fields are checked automatically on every push
+# (scripts/validate_engagements.py). All times are UTC, ISO 8601, ending in Z.
+
+target:
+  repository: 87Actual/ForgeHQ              # owner/name of the repo that was tested
+  commit: 26111969670d7797bfe2b8035d494ddde2793219
+  committed_utc: 2026-12-12T22:42:42Z
+  url: https://lab.symbrook.io/ForgeHQ/     # live URL, if the target is deployed
+  tested_copy: local mirror, byte-for-byte identical to the live files
+
+started_utc: 2026-12-12T22:52:46Z
+ended_utc: 2026-12-12T23:19:59Z            # report written; the takedown test was added afterwards
+
+status: open                                # open | fixed | retested | closed
+visibility: private-until-fixed
+findings:
+  high: 2
+  medium: 3
+  low: 5
+  info: 2

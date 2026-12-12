@@ -1,6 +1,11 @@
 # Engagement: ForgeHQ, 2026-12-12
 
-- **Target build / commit:** `87Actual/ForgeHQ` `main` @ `2611196`, served live at https://lab.symbrook.io/ForgeHQ/
+- **Target repository:** [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ)
+- **Target commit:** `2611196` (`26111969670d7797bfe2b8035d494ddde2793219`), committed 2026-12-12T22:42:42Z
+- **Live URL:** https://lab.symbrook.io/ForgeHQ/
+- **Engagement window (UTC):** 2026-12-12T22:52:46Z → 2026-12-12T23:19:59Z (report written); takedown
+  test added afterwards. Scanner runs are timed in `scans/timeline.txt`.
+- **Metadata:** [`engagement.yaml`](engagement.yaml)
 - **What was attacked:** a local mirror of the live files, proven byte-for-byte identical to production
   (index.html, sw.js, manifest, fonts, icons). No attack traffic was sent to GitHub Pages; production was only
   read once, for its response headers.
@@ -36,6 +41,7 @@ code and database rules it generates for other people to deploy.** The serious f
 | 9 | **Shared origin.** Every Pages site on `lab.symbrook.io` is one web origin, so any page published there can read ForgeHQ's saved answers | Low | architecture | Checked the paths in use: only the lab homepage and ForgeHQ today; the homepage loads no outside scripts | n/a | live GETs listed in this report | Fine today. Before adding apps there, host sensitive ones on their own subdomain (e.g. `forge.symbrook.io`) |
 | 10 | `innerHTML` used for rendering (Semgrep: 3 lines, 7 hits) | Info | repo | Hostile input in every field across 15 screens: **nothing executed**, because every value passes through `esc()` | n/a | `scans/semgrep.json`; harness `xss` case | Not exploitable today. Fragile: one missed `esc()` becomes XSS. Finding 7 (CSP) is the safety net |
 | 11 | Other missing headers: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-*`. Production also sends `Access-Control-Allow-Origin: *` | Info | runtime | Nuclei and ZAP; one HEAD request to production | n/a | `scans/` | GitHub Pages controls these. `Referrer-Policy` can be set by meta tag. The wildcard CORS header only exposes public static files |
+| 12 | **No planned kill switch for installed copies.** Unpublishing the site leaves the offline worker registered on users' devices. Today a takedown still reaches online users only because of finding 6; once finding 6 is fixed, an installed copy used offline keeps running the old version indefinitely | Low | manual · runtime | Installed the app, removed the whole site (every path 404), then revisited online and offline | n/a | `manual/takedown-test.js` output: worker still registered after takedown | Before any takedown, ship a final `sw.js` that unregisters itself and clears its caches, then unpublish. Add the procedure to the README |
 
 ### Passed (attacked, held)
 
@@ -58,7 +64,7 @@ and `addeventlistener-detect` are informational fingerprints.
 
 ## Detection coverage
 
-- **Found:** 11 (2 High, 3 Medium, 4 Low, 2 Info).
+- **Found:** 12 (2 High, 3 Medium, 5 Low, 2 Info).
 - **Detected by blue:** 0. None of the application findings cross the network in a form an IDS could see.
   Findings 1–5 happen in code that ForgeHQ hands to users, and finding 6 happens inside the browser.
 - **Gaps (exploited, no signal):** 6 (findings 1–6). For a static app, closing them means **prevention in
@@ -81,13 +87,22 @@ loopback interface inside a container, not a real network bridge.
 
 - First run for ForgeHQ. Carry findings 1–6 forward until each has a fix and a re-test.
 
+## Containment and baseline
+
+- **Ways to take ForgeHQ offline were confirmed before any attack:** GitHub Pages "Unpublish site", the
+  `archive/2026-pre-graduation` branch for rollback, and repository visibility. The takedown test above shows
+  what those options do and don't reach (finding 12).
+- **Baseline before modification:** the shipped build was tested before any fix was written, so each fix
+  can be re-tested against this exact baseline and shown to close its finding.
+
 ## Recommended fix order
 
 1. **Findings 1 and 2 (High):** they silently expose the data of every app built with ForgeHQ. Fix the
    generator, then re-run the `negation` case and confirm `anon` reads nothing.
 2. **Findings 3–5 (Medium):** one shared fix, escaping by context: `JSON.stringify` for JavaScript, an
    allow-list for SQL types, comment-prefixing for notes. Re-run the `inject` case.
-3. **Finding 6:** a one-line `response.ok` check, then re-run `sw-poison.js`.
+3. **Findings 6 and 12 together:** a one-line `response.ok` check, plus a kill-switch worker kept ready for
+   takedowns. Re-run `sw-poison.js` and `takedown-test.js`.
 4. **Finding 7:** a Content-Security-Policy (larger change: move the inline scripts out of the page).
 
 ## Evidence in this folder

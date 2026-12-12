@@ -1,0 +1,21 @@
+# Copy to engagements/YYYY-MM-DD_<repo-name>/engagement.yaml and fill in every field.
+# The folder name's date must match started_utc, and its name part must be the target repo's
+# name in lowercase. All times are UTC, ISO 8601, ending in Z (date -u +%Y-%m-%dT%H:%M:%SZ).
+
+target:
+  repository: OWNER/REPO          # exactly as on GitHub, e.g. 87Actual/ForgeHQ
+  commit: FULL_40_CHAR_SHA        # git rev-parse HEAD of the build you attacked
+  committed_utc: YYYY-MM-DDTHH:MM:SSZ
+  url:                            # live URL, or leave empty if not deployed
+  tested_copy:                    # what was actually attacked, e.g. "local mirror, byte-identical to live"
+
+started_utc: YYYY-MM-DDTHH:MM:SSZ # when the first tool or attack ran
+ended_utc: YYYY-MM-DDTHH:MM:SSZ   # when summary.md was finished
+
+status: open                      # open | fixed | retested | closed
+visibility: private-until-fixed   # private-until-fixed | public
+findings:
+  high: 0
+  medium: 0
+  low: 0
+  info: 0
