@@ -10,8 +10,8 @@ A finding exploited with no defensive signal is a gap. Closing those gaps, run a
 
 | Started (UTC) | Target repository @ commit | Findings | Blue detected | Status |
 |---|---|---|---|---|
-| 2026-12-12T22:52:46Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `2611196` | 12: **2 High** · 3 Medium · 5 Low · 2 Info | 0 of 6 exploited findings · 1,079 attack-payload alerts · scanner identity evaded | **Closed**: 10 fixed, 1 mitigated, 1 partly fixed (platform headers) · [report](engagements/2026-12-12_forgehq/summary.md) |
-| 2026-12-12T23:41:12Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `436b2ad` | Re-test of the above: every finding re-attacked with the attack that found it | n/a (prevention fixes) | **Closed**: re-tested before merge, verified live as `7fed831` · [report](engagements/2026-12-12_forgehq-2/summary.md) |
+| 2026-12-12T22:52:46Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `2611196` | 12: **2 High** · 3 Medium · 5 Low · 2 Info · WSTG v4.2: 18 pass · 10 fail | 0 of 6 exploited findings · 1,079 attack-payload alerts · scanner identity evaded | **Closed**: 10 fixed, 1 mitigated, 1 partly fixed (platform headers) · [report](engagements/2026-12-12_forgehq/summary.md) |
+| 2026-12-12T23:41:12Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `436b2ad` | Re-test of the above · WSTG v4.2: 27 pass · 1 fail (platform header) · scoping gap: untested Vercel copy | n/a (prevention fixes) | **Closed**: re-tested before merge, verified live as `7fed831` · [report](engagements/2026-12-12_forgehq-2/summary.md) |
 
 ## How I work
 
@@ -60,8 +60,20 @@ what broke.
 
 ## The method
 
-The full process is in [`RUNBOOK.md`](RUNBOOK.md). It follows the planning → execution → post-execution (reporting)
-phases of NIST SP 800-115, the federal guide to technical security testing.
+The full process is in [`RUNBOOK.md`](RUNBOOK.md).
+
+| | Framework | Used for |
+|---|---|---|
+| Structure | **PTES** (seven phases) | how every engagement and report is organised |
+| Technique and reporting | **NIST SP 800-115** | planning → discovery → attack → reporting, cross-referenced per phase |
+| Coverage | **OWASP WSTG v4.2** | every engagement scores all 98 test rows: Pass, Fail, N/A with a reason, or Not tested |
+| Severity | **CVSS v4.0** | a base score and vector per finding |
+| Compliance gate | **PCI DSS 11.4** | applied when a target handles cardholder data |
+| Report quality | **CREST** guidance | a checklist every report is held to |
+
+**Before anything runs (Phase 0):** a Statement of Work, Rules of Engagement, and an **asset inventory**
+that answers "where else is this running?" ForgeHQ taught that one: a second deployment, linked from the
+repository's own About field, was never tested. That miss is recorded in the report, not hidden.
 
 ```
 Layer 1  REPO      read the source          secrets in all history · code flaws · vulnerable dependencies
@@ -73,12 +85,15 @@ Layer 3  RUNTIME   attack the running app   known-issue templates · DAST baseli
 ## Repository layout
 
 ```
-CLAUDE.md                     rules for every engagement: naming, UTC timestamps, scope, evidence, disclosure
-RUNBOOK.md                    the method
-templates/                    engagement.yaml and summary.md, copied for each new engagement
+CLAUDE.md                     rules for every engagement: naming, UTC timestamps, pre-engagement, frameworks, disclosure
+RUNBOOK.md                    the method: frameworks, Phase 0, layers, report, scoring
+frameworks/                   official WSTG test lists (v4.2 release and pinned development version)
+templates/                    SOW, RoE, asset inventory, WSTG coverage, engagement.yaml and summary.md
 scripts/                      the validator CI runs on every push
 engagements/YYYY-MM-DD_<repo>/
-  engagement.yaml             target repository and commit, UTC start and end, status
+  sow.md · roe.md · asset-inventory.md   pre-engagement (required from 2026-12-13)
+  wstg-coverage.md            WSTG v4.2 score
+  engagement.yaml             target repository and commit, UTC start and end, status, frameworks
   summary.md                  the report: one row per finding, its blue signal and the action
   scans/                      tool output (gitleaks, Trivy, Semgrep, Nuclei, ZAP) and a timeline
   manual/                     the attack harness, its inputs and outputs, so every result can be re-run

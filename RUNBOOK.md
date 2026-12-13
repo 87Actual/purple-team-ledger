@@ -10,6 +10,49 @@ that gap-closing is the blue-team story.
 
 ---
 
+## Frameworks
+
+Every engagement is structured by **PTES**, cross-referenced to **NIST SP 800-115**, scored for coverage
+against **OWASP WSTG v4.2**, rated per finding with **CVSS v4.0**, and checked against **PCI DSS 11.4** when it
+applies and the **CREST report checklist** below.
+
+| PTES phase | NIST SP 800-115 phase | In this runbook | Output |
+|---|---|---|---|
+| 1. Pre-engagement Interactions | Planning | Phase 0: SOW, RoE, containment | `sow.md`, `roe.md` |
+| 2. Intelligence Gathering | Discovery | Phase 0: asset inventory; Layer 1 recon | `asset-inventory.md` |
+| 3. Threat Modeling | Planning | Report §4 | `summary.md` |
+| 4. Vulnerability Analysis | Discovery | Layers 1–3 (scanners) | `scans/` |
+| 5. Exploitation | Attack | Layer 3 manual attacks | `manual/` |
+| 6. Post Exploitation | Attack | Impact of each successful finding | `summary.md` §6 |
+| 7. Reporting | Reporting | Executive summary + technical report, scoring | `summary.md`, `wstg-coverage.md` |
+
+What each framework is for, so they aren't confused: PTES and NIST SP 800-115 are **methods** (phases and
+techniques). WSTG is a **test catalogue**, so it scores *coverage*. CVSS scores *severity*. CREST is an
+accreditation body whose guidance sets what a professional report must contain; it has no scoring system.
+PCI DSS is a payment-card standard and only governs targets that handle card data.
+
+---
+
+## Phase 0 — Pre-engagement (before anything runs)
+
+Nothing is scanned or attacked until all four are done and recorded in the engagement folder. Templates are
+in `templates/`.
+
+1. **Asset inventory** (`asset-inventory.md`): answer "where else is this running?" List every deployment
+   (GitHub Pages, Vercel, previews, old hosts), every domain and DNS record pointing at it, every link
+   advertising it (the repo's About → Website, the README, the profile), every integration that deploys it,
+   every backend and data store it uses, and every installed client copy. *Lesson from ForgeHQ: the repo's
+   About link pointed to a Vercel copy that the first engagement never inventoried or tested.*
+2. **Statement of Work** (`sow.md`): objective, exact scope and exclusions, approach, schedule in UTC,
+   deliverables, and sign-off. Every in-scope asset must be in the inventory.
+3. **Rules of Engagement** (`roe.md`): authorized addresses, prohibited actions, the testing window,
+   data handling, and the emergency stop.
+4. **Containment and baseline**: verify, before attacking, that each in-scope asset can be taken offline,
+   rolled back, and (for installable apps) retired from users' devices. Then test the shipped build before
+   changing anything, so every fix can be re-tested against the baseline.
+
+---
+
 ## When to run it
 
 - **Every build that serves HTTP** gets the full runtime pass before it's
@@ -135,7 +178,11 @@ the fields in `templates/engagement.yaml`, and `scripts/validate_engagements.py`
 
 ```
 engagements/YYYY-MM-DD_<repo-name-in-lowercase>/
-  engagement.yaml        target repo, commit, UTC start and end, status
+  sow.md                 Statement of Work (Phase 0)
+  roe.md                 Rules of Engagement (Phase 0)
+  asset-inventory.md     every deployment, domain, link, integration and backend (Phase 0)
+  wstg-coverage.md       OWASP WSTG v4.2 coverage score
+  engagement.yaml        target repo, commit, UTC start and end, status, frameworks
   flows/                 mitmproxy capture
   suricata/eve.json      IDS alerts
   app.log                target's own logs
@@ -150,33 +197,15 @@ clock, so timestamps line up for correlation.
 
 ---
 
-## summary.md — the evidence template
+## summary.md — the report
 
-Copy this into every engagement and fill one row per finding.
+Start from `templates/summary.md`. It follows PTES reporting: **Part 1, an executive summary** (background,
+overall posture, risk profile, key findings, roadmap) for someone who won't read further, and **Part 2, the
+technical report** (scope, containment, information gathering, threat model, findings, post-exploitation,
+detection coverage, framework scoring, re-test plan). Each section names its PTES and NIST SP 800-115 phase.
 
-```markdown
-# Engagement: <target> — YYYY-MM-DD
-
-- Target build / commit:
-- Scope (network the agent could reach):
-- Tools run:
-
-## Findings
-
-| # | Finding | Sev | Layer | What was done | Blue signal? | Source of truth | Gap / Action |
-|---|---------|-----|-------|---------------|--------------|-----------------|--------------|
-| 1 | e.g. IDOR on /api/users/{id} | High | runtime | changed id in URL, read another user | NONE | flows/raw #142 | add object-level authz; write Suricata/app rule |
-| 2 | Hardcoded API key | High | repo | n/a (static) | gitleaks | scans/gitleaks.json | rotate key, move to env, add pre-commit hook |
-
-## Detection coverage
-
-- Found: N
-- Detected by blue: M
-- Gaps (exploited, no signal): N - M   <- the work: close these
-
-## Gaps closed since last run
-- (carry the open gaps forward until each one has a detection)
-```
+Every finding row carries its severity, **CVSS v4.0** score and vector, the **WSTG v4.2** test it falls
+under, the layer, what was done, **whether blue saw it**, the source of truth, and the fix.
 
 **How to read it:** the `Blue signal?` column is the whole point. A row that
 says NONE is a blind spot. Your blue-team proof is the trend across dated
@@ -185,6 +214,42 @@ runs — gaps found, then gaps closed, each with the detection you added.
 A logic flaw like IDOR usually won't trip a default Suricata signature. That's
 not a broken setup — it's a genuine finding (signatures don't catch business
 logic). Log it as a gap and write the custom rule.
+
+---
+
+## Scoring
+
+**WSTG v4.2 coverage** (`wstg-coverage.md`, from `templates/wstg-v4.2-coverage.md`). Mark every one of the
+98 rows `Pass`, `Fail`, `N/A` (with the reason) or `Not tested`. `Not tested` means in scope but not
+performed, so it counts as a coverage gap, not as a pass. v4.2 is the latest released version; where it
+lacks a test the target needs (e.g. Content Security Policy, service workers), record the test from the
+development version in the supplementary table (`frameworks/wstg-dev-d380dde-checklist.json`). Note: v4.2
+uses `WSTG-INPV-13` for two different tests; score both rows.
+`python3 scripts/validate_engagements.py` prints each engagement's counts.
+
+**Severity: CVSS v4.0** base score and vector per finding (FIRST's calculator), alongside the plain-language
+High/Medium/Low/Info. Where the two disagree, explain why in the finding.
+
+**PCI DSS 11.4 applicability gate.** Does the target store, process or transmit cardholder data, or can it
+affect the security of an environment that does? If **no**, record "not applicable" in `engagement.yaml` and
+the report. If **yes**, the engagement must follow Requirement 11.4: an industry-accepted method (PTES and
+NIST SP 800-115 qualify), coverage of the whole cardholder-data environment perimeter and critical systems,
+testing from inside and outside the network, application-layer and network-layer tests, segmentation
+checks, correction and re-testing of exploitable findings, and retaining results. *Check the exact
+sub-requirements against the current official PCI DSS text before relying on this summary.*
+
+**CREST report checklist.** A report is complete when it has:
+- [ ] an executive summary readable without the technical detail
+- [ ] scope, exclusions and the test window, matching the SOW and RoE
+- [ ] the methodology and frameworks used, and the tools with versions
+- [ ] each finding with a severity rating and rationale, evidence, affected asset, and reproduction steps
+- [ ] remediation advice per finding, in priority order
+- [ ] limitations: what wasn't tested and why
+- [ ] a re-test record showing each fix verified
+- [ ] tester sign-off and the dates
+
+*This list reflects what CREST's published guidance expects of professional reports; check it against
+CREST's current documents before claiming formal alignment.*
 
 ---
 

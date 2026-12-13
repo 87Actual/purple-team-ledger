@@ -20,6 +20,30 @@ These rules apply to every engagement, whoever runs it, including an AI assistan
 5. **Check before committing:** `python3 scripts/validate_engagements.py`. CI runs the same check on every
    push and fails if a rule is broken.
 
+## Pre-engagement: nothing runs until these exist
+
+For every engagement started on or after 2026-12-13 (CI enforces this):
+
+1. **`asset-inventory.md`** from `templates/asset-inventory.md`. Find every place the build runs and every
+   name, link, integration and backend that points at it. Check the repo's About → Website field and
+   Deployments panel, installed GitHub Apps, DNS records, hosting and backend dashboards, and any previous
+   account. Every asset is either in scope or explicitly out of scope with a reason.
+2. **`sow.md`** from `templates/SOW.md`: objective, scope, approach, UTC schedule, deliverables, sign-off.
+3. **`roe.md`** from `templates/RoE.md`: authorized addresses, prohibited actions, test window, data
+   handling, emergency stop.
+4. **`wstg-coverage.md`** from `templates/wstg-v4.2-coverage.md`, filled in as testing proceeds.
+
+## Frameworks and scoring
+
+- Structure the engagement and the report by **PTES**; cross-reference **NIST SP 800-115** phases.
+- Score coverage against **OWASP WSTG v4.2** (98 rows: `Pass`, `Fail`, `N/A` with a reason, `Not tested`).
+  Use the development-version supplement only for tests v4.2 lacks, and cite its commit.
+- Give every finding a **CVSS v4.0** score and vector next to High/Medium/Low/Info.
+- Decide **PCI DSS** applicability in `engagement.yaml`; if it applies, meet Requirement 11.4 as summarised in
+  `RUNBOOK.md`.
+- Check the report against the **CREST report checklist** in `RUNBOOK.md`.
+- Never invent a framework ID: look it up in `frameworks/`.
+
 ## Before attacking
 
 - **Confirm a way to take the target offline** (unpublish, rollback branch, visibility) and record it in the

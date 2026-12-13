@@ -12,6 +12,19 @@ target:
 started_utc: YYYY-MM-DDTHH:MM:SSZ # when the first tool or attack ran
 ended_utc: YYYY-MM-DDTHH:MM:SSZ   # when summary.md was finished
 
+pre_engagement:                   # all three are written and signed before any testing starts
+  sow: sow.md
+  roe: roe.md
+  asset_inventory: asset-inventory.md
+
+frameworks:
+  structure: PTES
+  technique_and_reporting: NIST SP 800-115
+  coverage: OWASP WSTG v4.2       # scored in wstg-coverage.md
+  severity: CVSS v4.0
+  pci_dss_applicable: false       # true only if the target handles cardholder data; then Requirement 11.4 applies
+  crest_report_checklist: true    # the report was checked against the list in RUNBOOK.md
+
 status: open                      # open | fixed | retested | closed
 visibility: private-until-fixed   # private-until-fixed | public
 findings:

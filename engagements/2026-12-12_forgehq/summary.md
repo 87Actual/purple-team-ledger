@@ -116,3 +116,26 @@ loopback interface inside a container, not a real network bridge.
 | `suricata/local.rules` | the custom detections | yes |
 | `suricata/eve.json` (55 MB), `flows/raw` (178 MB) | raw alerts and traffic | **no**: local only, per the runbook |
 | `target/` | the mirrored build that was attacked | no (it's in the repo at `2611196`) |
+
+## Post-closure addendum (2026-12-13): framework scoring and a scoping gap
+
+These records predate the ledger's pre-engagement rule (SOW, RoE and asset inventory are required from
+2026-12-13), so no SOW or RoE was written at the time. Two things were added afterwards:
+
+**WSTG v4.2 scoring** (backfilled from what this engagement actually did): see [`wstg-coverage.md`](wstg-coverage.md).
+Baseline: Pass 18 · **Fail 10** · N/A 61 (static app: no server code, accounts or API) · Not tested 9.
+After the fixes: Pass 27 · **Fail 1** (`WSTG-CONF-07`, HSTS, controlled by GitHub Pages) · N/A 61 · Not tested 9.
+The nine untested rows are gaps for the next run: search-engine reconnaissance (`INFO-01`), the architecture
+map (`INFO-10`), file-extension handling (`CONF-03`), subdomain takeover (`CONF-10`, now relevant with
+`forge.symbrook.io`), and client-side redirect, CSS injection, resource manipulation, web messaging and
+script inclusion (`CLNT-04`, `05`, `06`, `11`, `13`).
+
+**Scoping gap.** After closure, the repository's About → Website field turned out to link to a second
+deployment, `forge-hq-three.vercel.app`, which this engagement never inventoried or tested. Its build source
+is unknown. It may still run the pre-fix code, with every finding above. It was out of the tested scope only
+because nobody looked. The ledger's new Phase 0 asset inventory exists to stop this recurring. Owner actions:
+repoint the About link to `https://forge.symbrook.io`, then delete or protect the Vercel project. The next
+engagement covers whatever remains.
+
+**PCI DSS:** not applicable (ForgeHQ stores, processes and transmits no cardholder data).
+**CVSS v4.0:** not scored at the time; severities are the plain-language ratings above.

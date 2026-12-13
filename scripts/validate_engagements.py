@@ -23,6 +23,39 @@ REPO = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 STATUSES = {"open", "fixed", "retested", "closed"}
+# Engagements started on or after this date must carry the pre-engagement documents and WSTG scoring.
+PRE_ENGAGEMENT_REQUIRED_FROM = dt.datetime(2026, 12, 13)
+PRE_ENGAGEMENT_FILES = ("sow.md", "roe.md", "asset-inventory.md", "wstg-coverage.md")
+WSTG_STATUSES = {"Pass", "Fail", "N/A", "Not tested"}
+WSTG_ROW = re.compile(r"^\|\s*(WSTG-[A-Z]{4}-\d{2})\s*\|[^|]*\|\s*([^|]*?)\s*\|")
+
+
+def wstg_rows():
+    """Every test row in the official WSTG v4.2 list (98 rows; WSTG-INPV-13 appears twice)."""
+    import json
+    data = json.loads((ROOT / "frameworks" / "wstg-v4.2-checklist.json").read_text())
+    return [t["id"] for c in data["categories"].values() for t in c["tests"]]
+
+
+def score_wstg(path: pathlib.Path, name: str):
+    """Return (problems, counts) for a wstg-coverage.md file: valid statuses and all 98 rows present."""
+    problems, counts = [], {s: 0 for s in WSTG_STATUSES}
+    text = path.read_text().split("## Supplementary")[0]
+    found = []
+    for line in text.splitlines():
+        m = WSTG_ROW.match(line)
+        if not m:
+            continue
+        test_id, status = m.groups()
+        found.append(test_id)
+        if status not in WSTG_STATUSES:
+            problems.append(f"{name}: {test_id} has status {status!r}; use one of {sorted(WSTG_STATUSES)}")
+        else:
+            counts[status] += 1
+    expected = wstg_rows()
+    if sorted(found) != sorted(expected):
+        problems.append(f"{name}: wstg-coverage.md has {len(found)} WSTG v4.2 rows, expected {len(expected)}")
+    return problems, counts
 
 
 class TextLoader(yaml.SafeLoader):
@@ -85,6 +118,22 @@ def check(folder: pathlib.Path) -> list[str]:
             problems.append(f"{name}: started_utc is after ended_utc")
         if times["started_utc"].strftime("%Y-%m-%d") != folder_date:
             problems.append(f"{name}: folder date {folder_date} does not match started_utc")
+
+    started = times.get("started_utc")
+    if started and started >= PRE_ENGAGEMENT_REQUIRED_FROM:
+        for required in PRE_ENGAGEMENT_FILES:
+            if not (folder / required).exists():
+                problems.append(f"{name}: missing {required} (required for engagements from 2026-12-13; see templates/)")
+        frameworks = meta.get("frameworks") or {}
+        if not isinstance(frameworks.get("pci_dss_applicable"), bool):
+            problems.append(f"{name}: frameworks.pci_dss_applicable must be true or false")
+
+    coverage = folder / "wstg-coverage.md"
+    if coverage.exists():
+        wstg_problems, counts = score_wstg(coverage, name)
+        problems.extend(wstg_problems)
+        print(f"      {name}: WSTG v4.2  Pass {counts['Pass']} · Fail {counts['Fail']} · "
+              f"N/A {counts['N/A']} · Not tested {counts['Not tested']}")
 
     if meta.get("status") not in STATUSES:
         problems.append(f"{name}: status must be one of {sorted(STATUSES)}")
