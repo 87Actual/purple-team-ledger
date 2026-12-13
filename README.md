@@ -10,8 +10,8 @@ A finding exploited with no defensive signal is a gap. Closing those gaps, run a
 
 | Started (UTC) | Target repository @ commit | Findings | Blue detected | Status |
 |---|---|---|---|---|
-| 2026-12-12T22:52:46Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `2611196` | 12: **2 High** · 3 Medium · 5 Low · 2 Info | 0 of 6 exploited findings · 1,079 attack-payload alerts · scanner identity evaded | **Re-tested**: 9 fixed, 1 mitigated, 1 partly fixed, 1 open (needs DNS) · [report](engagements/2026-12-12_forgehq/summary.md) |
-| 2026-12-12T23:41:12Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `436b2ad` | Re-test of the above: every finding re-attacked with the attack that found it | n/a (prevention fixes) | **Re-tested** before merge; closes once verified live · [report](engagements/2026-12-12_forgehq-2/summary.md) |
+| 2026-12-12T22:52:46Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `2611196` | 12: **2 High** · 3 Medium · 5 Low · 2 Info | 0 of 6 exploited findings · 1,079 attack-payload alerts · scanner identity evaded | **Closed**: 10 fixed, 1 mitigated, 1 partly fixed (platform headers) · [report](engagements/2026-12-12_forgehq/summary.md) |
+| 2026-12-12T23:41:12Z | [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ) @ `436b2ad` | Re-test of the above: every finding re-attacked with the attack that found it | n/a (prevention fixes) | **Closed**: re-tested before merge, verified live as `7fed831` · [report](engagements/2026-12-12_forgehq-2/summary.md) |
 
 ## How I work
 
@@ -48,8 +48,9 @@ recommends behavior-based detection instead.
 timestamped in UTC. Its attack harness is committed so any result can be re-run, and CI rejects an
 engagement that's missing any of this ([`scripts/validate_engagements.py`](scripts/validate_engagements.py)).
 
-**8. Fix, then publish.** Findings in live software stay private until fixed and re-tested. This ledger was
-private while ForgeHQ's High findings were open.
+**8. Fix, then publish.** Findings in live software stay private until fixed and re-tested. ForgeHQ's report
+was published after the fixes were verified live, with a security notice telling earlier users how to check
+their own databases.
 
 **9. Evidence hygiene.** Raw traffic captures and IDS logs stay local, because they can contain real
 secrets; `.gitignore` and CI both enforce that. The ledger is secret-scanned before every push.

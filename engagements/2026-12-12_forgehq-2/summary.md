@@ -3,7 +3,7 @@
 - **Target repository:** [`87Actual/ForgeHQ`](https://github.com/87Actual/ForgeHQ), branch `fix/security-hardening`
 - **Target commit:** `436b2ad` (`436b2addc8a845c81f70ac555e65d85e5643407f`), committed 2026-12-12T23:46:18Z.
   The working tree tested was identical; the next commit (`3b3c031`) changed only `README.md`.
-- **Live URL:** https://lab.symbrook.io/ForgeHQ/ (fixes not yet deployed; this re-test ran before merge)
+- **Live URL:** https://forge.symbrook.io/ (formerly lab.symbrook.io/ForgeHQ/; re-tested before merge, then verified live)
 - **Engagement window (UTC):** 2026-12-12T23:41:12Z → see `ended_utc` in [`engagement.yaml`](engagement.yaml)
 - **Re-tests:** [`2026-12-12_forgehq`](../2026-12-12_forgehq/summary.md)
 - **Method:** every finding re-attacked with the exact attack that found it, plus regression checks. The
@@ -27,7 +27,7 @@
 | 6 | Error page replaced the offline copy | Cache only `response.ok` | Same 404 sequence: **app still opens offline** (was "404: site unavailable") | **Fixed** |
 | 7 | No Content-Security-Policy | Strict CSP in the page (`script-src 'self'`, `default-src 'none'`); scripts moved to `forgehq.js` | Injected an inline script and an inline event handler: **both blocked** on the fix, **both ran** on the live (old) site | **Fixed** |
 | 8 | Frameable by other sites | Refuses to run when framed; offers a top-level link | Framed by a page on another origin: shows only "Open ForgeHQ directly"; **app not usable inside the frame** | **Fixed** |
-| 9 | Shared origin on `lab.symbrook.io` | Not fixable in code | n/a | **Open**: needs a dedicated subdomain (DNS change) |
+| 9 | Shared origin on `lab.symbrook.io` | Moved to its own subdomain, `forge.symbrook.io` (DNS CNAME and GitHub Pages custom domain) | The old address now permanently redirects (301) to the new one; ForgeHQ no longer shares an origin with any other site | **Fixed** |
 | 10 | `innerHTML` rendering | Covered by #7: injected markup can no longer run script | See #7 | **Mitigated** |
 | 11 | Missing platform headers | `Referrer-Policy` set in the page; the rest are controlled by GitHub Pages | n/a | **Partly fixed** (platform limit) |
 | 12 | No kill switch for installed copies | `ops/retire-sw.js` and a documented takedown procedure | Installed, published the retirement worker, one online visit: **workers 1 → 0, caches 1 → 0**; after takedown the installed copy no longer opens offline | **Fixed** |
@@ -51,11 +51,23 @@
 
 ## Gaps closed since last run
 
-- Closed: 1, 2, 3, 4, 5, 6, 7, 8, 12. Mitigated: 10. Partly fixed: 11.
-- Carried forward: 9 (shared origin) and the detection gap (scanner identity by user-agent).
+- Closed: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12. Mitigated: 10. Partly fixed: 11 (platform headers, outside the code).
+- Carried forward: the detection gap (scanner identity by user-agent).
 
-## Next
+## Production verification
 
-1. Merge `fix/security-hardening`, then re-run the live checks (installability, offline, privacy, CSP) against
-   https://lab.symbrook.io/ForgeHQ/ and set both engagements to `closed`.
-2. Add the engagement report to the ForgeHQ repository and make this ledger public.
+Merged as `7fed831` (`7fed83161ab2ce7582080847b64920c560719a8a`, squash of `fix/security-hardening`),
+committed 2026-12-13T00:05:51Z, served at **https://forge.symbrook.io/**. Verified 2026-12-13T00:11:00Z:
+
+- Live `index.html`, `forgehq.js`, `sw.js`, `ops/retire-sw.js` and the manifest are **byte-for-byte identical**
+  to `main` (SHA-256 compared).
+- Installable (no installability errors), works offline with answers kept, contacts no outside hosts.
+- Full flow on production: 7 cards, generate, 11-file ZIP.
+- Injected inline script and event handler: **both blocked** on production (2 policy reports).
+- Framed by a foreign page: shows only "Open ForgeHQ directly".
+- The live generator, fed the original hostile inputs: 0 public-read policies from "never allow public read",
+  owner-scoped storage policies, 0 injected statements outside comments, the hostile button name escaped.
+- `lab.symbrook.io/ForgeHQ/` returns **301** to the new address. Until "Enforce HTTPS" is enabled for the
+  custom domain, that redirect points at `http://`; the HTTPS site itself is live.
+
+**Status: closed.**

@@ -11,8 +11,8 @@ target:
 started_utc: 2026-12-12T22:52:46Z
 ended_utc: 2026-12-12T23:19:59Z            # report written; the takedown test was added afterwards
 
-status: retested                            # open | fixed | retested | closed; fixes re-tested in 2026-12-12_forgehq-2
-visibility: private-until-fixed
+status: closed                              # fixed, re-tested and verified live in 2026-12-12_forgehq-2
+visibility: public
 findings:
   high: 2
   medium: 3

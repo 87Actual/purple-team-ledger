@@ -18,7 +18,8 @@
   (its verification step calls the secret providers' APIs) · CodeQL · Layer 2 image scan (ForgeHQ ships no
   image) · Checkov and hadolint (no infrastructure code or Dockerfile in the repo).
 - **Report only:** no code was changed.
-- **Disclosure:** held private until findings 1–6 are fixed and re-tested; published with the fix.
+- **Disclosure:** held private until findings 1–6 were fixed and re-tested; published after the fix was verified live.
+- **Outcome:** closed. See the re-test and production verification in [`2026-12-12_forgehq-2`](../2026-12-12_forgehq-2/summary.md).
 
 ## What kind of target this is
 

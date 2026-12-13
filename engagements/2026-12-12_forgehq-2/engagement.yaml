@@ -4,17 +4,17 @@ target:
   repository: 87Actual/ForgeHQ
   commit: 436b2addc8a845c81f70ac555e65d85e5643407f   # code under test (branch fix/security-hardening)
   committed_utc: 2026-12-12T23:46:18Z
-  url: https://lab.symbrook.io/ForgeHQ/                 # not yet deployed: re-tested before merge
+  url: https://forge.symbrook.io/                       # verified live after merge as 7fed831
   tested_copy: working tree served locally, identical to commit 436b2ad (the next commit changed only README.md)
 
 started_utc: 2026-12-12T23:41:12Z
-ended_utc: 2026-12-12T23:47:15Z
+ended_utc: 2026-12-13T00:11:00Z                  # includes production verification
 
 retests: 2026-12-12_forgehq
-status: retested                                       # becomes closed once verified live after merge
-visibility: private-until-fixed
+status: closed
+visibility: public
 findings:
   high: 0
   medium: 0
-  low: 2        # 9 shared origin, 11 platform headers: outside the code
+  low: 1        # 11 platform headers: outside the code
   info: 0
