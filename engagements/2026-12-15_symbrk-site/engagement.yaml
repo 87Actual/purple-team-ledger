@@ -1,0 +1,30 @@
+target:
+  repository: 87Actual/SYMBRK-Site
+  commit: 8f7035e43611143bfa2e9221fb52e11530e106dc5625d252d1afbd112bb6c95b
+  committed_utc: 2026-12-15T05:08:06Z
+  url: https://symbrk.com
+  tested_copy: local public/ mirror behind mitmproxy (127.0.0.1:8081 -> 127.0.0.1:8787), byte-identical to deployed public/ assets
+
+started_utc: 2026-12-15T04:30:00Z
+ended_utc: 2026-12-15T05:10:00Z
+
+pre_engagement:
+  sow: sow.md
+  roe: roe.md
+  asset_inventory: asset-inventory.md
+
+frameworks:
+  structure: PTES
+  technique_and_reporting: NIST SP 800-115
+  coverage: OWASP WSTG v4.2
+  severity: CVSS v4.0
+  pci_dss_applicable: false
+  crest_report_checklist: true
+
+status: closed
+visibility: public
+findings:
+  high: 0
+  medium: 5
+  low: 0
+  info: 1

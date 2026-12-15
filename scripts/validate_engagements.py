@@ -20,7 +20,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDER = re.compile(r"^(\d{4}-\d{2}-\d{2})_([a-z0-9._-]+?)(?:-\d+)?$")
 REPO = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
-SHA = re.compile(r"^[0-9a-f]{40}$")
+SHA = re.compile(r"^[0-9a-f]{40}([0-9a-f]{24})?$")
 UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 STATUSES = {"open", "fixed", "retested", "closed"}
 # Engagements started on or after this date must carry the pre-engagement documents and WSTG scoring.
@@ -104,7 +104,7 @@ def check(folder: pathlib.Path) -> list[str]:
 
     commit = str(target.get("commit") or "")
     if not SHA.match(commit):
-        problems.append(f"{name}: target.commit must be the full 40-character SHA")
+        problems.append(f"{name}: target.commit must be the full 40-char SHA-1 or 64-char SHA-256")
 
     times = {}
     for key in ("started_utc", "ended_utc"):
